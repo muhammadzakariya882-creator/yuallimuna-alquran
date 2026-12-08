@@ -3,89 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#6b0f0a" />
+  <meta name="theme-color" content="#064e3b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="يعلمناالقرآن" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <title>يعلمناالقرآن الكريم — বিষয়ভিত্তিক কুরআন সংকলন</title>
   <style>
     :root {
-      --bg: #f3f4ef;
-      --primary: #6b0f0a;
-      --primary-dark: #4a0905;
-      --accent: #8c1d18;
-      --border: #dccbc6;
-      --text: #1f1918;
-      --muted: #5a4c49;
+      --bg: #f7f5ee;
+      --emerald: #064e3b;
+      --emerald-deep: #022c22;
+      --emerald-soft: #ecfdf5;
+      --gold: #c59b27;
+      --gold-light: #e7cf82;
+      --gold-border: #dfd3b0;
+      --text: #1c2421;
+      --muted: #4b5e57;
+      --card: #ffffff;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       background-color: var(--bg);
+      background-image: radial-gradient(rgba(6, 78, 59, 0.045) 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--text);
-      font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    .top-bar { height: 6px; width: 100%; background: var(--primary); }
-    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 40px; }
+    .top-accent {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald-deep), var(--gold), var(--emerald-deep));
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
     .font-arabic {
-      font-family: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
-      line-height: 1.9;
+      font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+      line-height: 2.05;
     }
 
-    /* Header */
+    /* Royal Emerald & Gold Header */
     .app-header {
       position: relative;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 20px;
+      background: linear-gradient(145deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 32px 22px 26px;
       text-align: center;
       overflow: hidden;
       margin-bottom: 22px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 10px 28px rgba(2, 44, 34, 0.16);
+      color: #ffffff;
     }
-    .corner-svg {
+    .header-ornament {
       pointer-events: none;
       position: absolute;
-      width: 140px;
-      height: 140px;
-      color: rgba(107, 15, 10, 0.1);
+      width: 170px;
+      height: 170px;
+      color: rgba(231, 207, 130, 0.14);
     }
-    .corner-tl { top: -40px; left: -40px; }
-    .corner-br { bottom: -40px; right: -40px; }
+    .orn-tl { top: -52px; left: -52px; }
+    .orn-br { bottom: -52px; right: -52px; }
+    .bismillah-tag {
+      display: inline-block;
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      letter-spacing: 0;
+      margin-bottom: 4px;
+    }
     .app-title {
-      font-size: 2rem;
+      font-size: 2.45rem;
       font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 6px;
+      color: #ffffff;
+      margin: 0 0 8px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    }
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px auto 12px;
+      max-width: 240px;
+    }
+    .gold-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+    .gold-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold-light);
+      transform: rotate(45deg);
     }
     .app-subtitle {
-      font-size: 0.95rem;
-      color: var(--muted);
+      font-size: 0.96rem;
+      color: rgba(247, 245, 238, 0.88);
       font-weight: 500;
       margin: 0;
     }
     .install-row {
-      margin-top: 12px;
+      margin-top: 14px;
       display: flex;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .offline-badge {
+    .pwa-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #166534;
-      background: #dcfce7;
-      border: 1px solid #bbf7d0;
-      padding: 4px 10px;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(231, 207, 130, 0.35);
+      padding: 4px 12px;
       border-radius: 999px;
     }
     .btn-install {
@@ -93,25 +134,35 @@
       align-items: center;
       gap: 6px;
       font-size: 0.82rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--primary);
+      font-weight: 700;
+      color: var(--emerald-deep);
+      background: linear-gradient(135deg, #f3d98b, #c59b27);
       border: none;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
     .btn-install.show { display: inline-flex; }
-    .btn-install:hover { background: var(--accent); }
+    .btn-install:hover { filter: brightness(1.06); }
 
-    /* Daily Ayah */
+    /* Today's Ayah Spotlight */
     .daily-card {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      border-radius: 16px;
+      background: var(--card);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
       padding: 22px 24px;
       margin-bottom: 24px;
-      box-shadow: 0 4px 12px rgba(107, 15, 10, 0.18);
+      box-shadow: 0 6px 20px rgba(6, 78, 59, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .daily-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--emerald), var(--gold), var(--emerald));
     }
     .daily-top {
       display: flex;
@@ -126,51 +177,54 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
+      background: var(--emerald);
+      color: var(--gold-light);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
     }
-    .daily-date { font-size: 0.78rem; color: rgba(255, 255, 255, 0.85); }
+    .daily-date { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
     .daily-actions { display: flex; gap: 8px; }
-    .btn-glass {
+    .btn-outline-gold {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: none;
+      background: #faf8f2;
+      color: var(--emerald);
+      border: 1px solid var(--gold-border);
       padding: 6px 12px;
       border-radius: 8px;
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: all 0.15s;
     }
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.28); }
-    .daily-meta { font-size: 0.82rem; color: rgba(255,255,255,0.82); margin-bottom: 6px; }
-    .daily-q { font-size: 1.12rem; font-weight: 700; margin: 0 0 12px; color: #ffffff; }
+    .btn-outline-gold:hover { background: var(--emerald); color: #ffffff; border-color: var(--emerald); }
+    .daily-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .daily-q { font-size: 1.15rem; font-weight: 700; margin: 0 0 12px; color: var(--emerald-deep); }
     .daily-ar {
-      font-size: 1.45rem;
+      font-size: 1.65rem;
       text-align: right;
-      background: rgba(0, 0, 0, 0.22);
+      background: linear-gradient(180deg, #faf8f2 0%, #f3efe2 100%);
+      border: 1px solid var(--gold-border);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       margin: 0 0 12px;
-      color: #ffffff;
+      color: #0b2920;
     }
-    .daily-bn { font-size: 0.98rem; line-height: 1.65; margin: 0 0 8px; color: rgba(255,255,255,0.95); }
-    .daily-ref { text-align: right; font-size: 0.85rem; font-weight: 600; color: #fde68a; }
+    .daily-bn { font-size: 1.02rem; line-height: 1.7; margin: 0 0 8px; color: var(--text); }
+    .daily-ref { text-align: right; font-size: 0.88rem; font-weight: 700; color: #9a7412; }
 
     /* Search & Filter */
     .filter-box {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border);
+      background: var(--card);
+      border: 1px solid var(--gold-border);
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.04);
     }
     .search-wrap { position: relative; margin-bottom: 14px; }
     .search-icon {
@@ -178,24 +232,25 @@
       left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--muted);
+      color: var(--emerald);
+      opacity: 0.7;
       pointer-events: none;
     }
     .search-input {
       width: 100%;
       padding: 11px 40px 11px 42px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #f9f9f6;
+      border: 1.5px solid var(--gold-border);
+      background: #faf9f4;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-family: inherit;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(107, 15, 10, 0.15);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.12);
     }
     .btn-clear {
       position: absolute;
@@ -215,22 +270,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #f9f9f6;
+      background: #faf9f4;
       color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      border: 1px solid var(--gold-border);
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
       transition: all 0.15s;
     }
-    .cat-pill:hover { border-color: var(--primary); }
+    .cat-pill:hover { border-color: var(--emerald); color: var(--emerald); }
     .cat-pill.active {
-      background: var(--primary);
+      background: var(--emerald);
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: var(--emerald);
+      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.22);
     }
 
     /* Results bar */
@@ -242,13 +298,13 @@
       gap: 8px;
       margin: 0 4px 14px;
     }
-    .results-count { font-size: 0.88rem; font-weight: 600; color: var(--muted); margin: 0; }
+    .results-count { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin: 0; }
     .btn-reset-link {
       background: none;
       border: none;
-      color: var(--primary);
-      font-size: 0.85rem;
-      font-weight: 600;
+      color: var(--emerald);
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
       display: none;
       font-family: inherit;
@@ -257,14 +313,18 @@
     .btn-reset-link:hover { text-decoration: underline; }
 
     /* Verse Cards */
-    .verses-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .verses-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     .verse-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 16px 18px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.04);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .verse-card:hover {
+      box-shadow: 0 6px 18px rgba(6, 78, 59, 0.08);
     }
     .card-top {
       display: flex;
@@ -273,24 +333,25 @@
       gap: 12px;
       margin-bottom: 10px;
     }
-    .card-title-group { display: flex; align-items: flex-start; gap: 10px; }
+    .card-title-group { display: flex; align-items: flex-start; gap: 11px; }
     .verse-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 28px;
-      height: 28px;
+      min-width: 30px;
+      height: 30px;
       padding: 0 8px;
-      border-radius: 6px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 0.85rem;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      font-size: 0.86rem;
       font-weight: 700;
       flex-shrink: 0;
       margin-top: 2px;
     }
-    .verse-q { font-size: 1.04rem; font-weight: 700; color: var(--primary); margin: 0; line-height: 1.4; }
-    .verse-cat { display: inline-block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .verse-q { font-size: 1.08rem; font-weight: 700; color: var(--emerald-deep); margin: 0; line-height: 1.42; }
+    .verse-cat { display: inline-block; font-size: 0.79rem; color: var(--muted); margin-top: 2px; }
     .card-actions { display: flex; gap: 4px; flex-shrink: 0; }
     .icon-btn {
       background: transparent;
@@ -304,49 +365,50 @@
       justify-content: center;
       transition: all 0.15s;
     }
-    .icon-btn:hover { background: var(--bg); color: var(--primary); }
+    .icon-btn:hover { background: var(--emerald-soft); color: var(--emerald); }
     .icon-btn.saved {
-      background: rgba(107, 15, 10, 0.08);
-      border-color: var(--primary);
-      color: var(--primary);
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
     }
     .verse-ar {
-      font-size: 1.42rem;
+      font-size: 1.62rem;
       text-align: right;
-      background: rgba(107, 15, 10, 0.04);
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin: 8px 0 10px;
-      color: #141010;
+      background: #faf8f2;
+      border: 1px solid #ece4ce;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 10px 0 12px;
+      color: #0b2920;
     }
-    .verse-bn { font-size: 0.98rem; line-height: 1.6; color: var(--text); margin: 0 0 8px; }
-    .verse-ref { text-align: right; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+    .verse-bn { font-size: 1.01rem; line-height: 1.68; color: var(--text); margin: 0 0 8px; }
+    .verse-ref { text-align: right; font-size: 0.86rem; font-weight: 700; color: #9a7412; }
 
     /* Empty state */
     .empty-state {
       display: none;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border);
+      background: var(--card);
+      border: 1px solid var(--gold-border);
       border-radius: 16px;
       padding: 40px 20px;
       text-align: center;
       margin: 20px 0;
     }
     .empty-state.show { display: block; }
-    .empty-state h2 { color: var(--primary); font-size: 1.15rem; margin: 10px 0 4px; }
-    .empty-state p { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+    .empty-state h2 { color: var(--emerald); font-size: 1.18rem; margin: 10px 0 4px; }
+    .empty-state p { color: var(--muted); font-size: 0.92rem; margin: 0 0 16px; }
     .btn-primary {
-      background: var(--primary);
+      background: var(--emerald);
       color: #ffffff;
       border: none;
       padding: 9px 18px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
     }
-    .btn-primary:hover { background: var(--accent); }
+    .btn-primary:hover { background: var(--emerald-deep); }
 
     /* Toast */
     .toast {
@@ -357,47 +419,51 @@
       display: none;
       align-items: center;
       gap: 8px;
-      background: #1f1918;
+      background: var(--emerald-deep);
       color: #ffffff;
+      border: 1px solid var(--gold);
       padding: 10px 16px;
       border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
       font-size: 0.88rem;
       font-weight: 500;
     }
     .toast.show { display: flex; }
 
     @media (max-width: 600px) {
-      .container { padding: 14px 12px 32px; }
-      .app-title { font-size: 1.65rem; }
+      .container { padding: 14px 12px 34px; }
+      .app-title { font-size: 1.95rem; }
       .daily-card { padding: 18px 16px; }
-      .daily-ar, .verse-ar { font-size: 1.28rem; }
+      .daily-ar, .verse-ar { font-size: 1.42rem; padding: 10px 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="top-bar"></div>
+  <div class="top-accent"></div>
 
   <div class="container">
     <header class="app-header">
-      <svg class="corner-svg corner-tl" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <svg class="header-ornament orn-tl" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
         <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
         <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="2"/>
         <polygon points="50,5 60,35 95,50 60,65 50,95 40,65 5,50 40,35" fill="none" stroke="currentColor" stroke-width="1.5"/>
       </svg>
-      <svg class="corner-svg corner-br" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <svg class="header-ornament orn-br" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
         <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
         <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="2"/>
         <polygon points="50,5 60,35 95,50 60,65 50,95 40,65 5,50 40,35" fill="none" stroke="currentColor" stroke-width="1.5"/>
       </svg>
 
+      <div class="bismillah-tag" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
       <h1 class="app-title font-arabic" lang="ar" dir="rtl">يعلمناالقرآن الكريم</h1>
+      <div class="gold-divider">
+        <span class="gold-line"></span>
+        <span class="gold-diamond"></span>
+        <span class="gold-line"></span>
+      </div>
       <p class="app-subtitle">বিষয়ভিত্তিক কুরআন সংকলন &bull; ১১৯টি আয়াত &bull; ৮টি শ্রেণি</p>
       <div class="install-row">
-        <span class="offline-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          অফলাইন প্রস্তুত
-        </span>
+        <span class="pwa-badge">ক্লাসিক ইসলামিক সংস্করণ</span>
         <button id="btn-install-pwa" type="button" class="btn-install">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           অ্যাপ হিসেবে ইনস্টল করুন
@@ -409,18 +475,18 @@
       <div class="daily-top">
         <div class="daily-badges">
           <span class="daily-pill">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
             আজকের আয়াত
           </span>
           <span id="daily-date-badge" class="daily-date"></span>
         </div>
         <div class="daily-actions">
-          <button id="btn-shuffle-daily" type="button" class="btn-glass">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <button id="btn-shuffle-daily" type="button" class="btn-outline-gold">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
             অন্য আয়াত
           </button>
-          <button id="btn-copy-daily" type="button" class="btn-glass">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <button id="btn-copy-daily" type="button" class="btn-outline-gold">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             কপি
           </button>
         </div>
@@ -447,7 +513,7 @@
     <main id="verses-container" class="verses-grid"></main>
 
     <div id="empty-state" class="empty-state">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6b0f0a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#064e3b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <h2>কোনো আয়াত পাওয়া যায়নি</h2>
       <p>আপনার সার্চ বা নির্বাচিত শ্রেণির সাথে মিলছে এমন কোনো আয়াত নেই।</p>
       <button id="btn-empty-reset" type="button" class="btn-primary">সব আয়াত দেখুন</button>
@@ -455,13 +521,13 @@
   </div>
 
   <div id="toast" class="toast">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e7cf82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
     <span id="toast-msg">কপি করা হয়েছে!</span>
   </div>
 
   <script>
     const CATEGORIES = [{"id": 1, "name": "১. কথা বলা, আচরণ ও শিষ্টাচার", "count": 14}, {"id": 2, "name": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "count": 9}, {"id": 3, "name": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "count": 19}, {"id": 4, "name": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "count": 16}, {"id": 5, "name": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "count": 23}, {"id": 6, "name": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "count": 17}, {"id": 7, "name": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "count": 7}, {"id": 8, "name": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "count": 14}];
-    const VERSES = [{"id": 1, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "হাঁটার সময় আর কথা বলার সময় কেমন আচরণ শোভা পায়?", "ar": "وَاقْصِدْ فِي مَشْيِكَ وَاغْضُضْ مِن صَوْتِكَ ۚ إِنَّ أَنكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ", "bn": "তুমি তোমার চলনে মধ্যমপন্থা অবলম্বন করো এবং তোমার কণ্ঠস্বর নিচু রাখো; নিশ্চয় সবচেয়ে কর্কশ স্বর গাধার স্বর।", "ref": "সূরা লুকমান ৩১:১৯"}, {"id": 2, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অন্যের ঘরে প্রবেশের আগে কী করা উচিত?", "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَدْخُلُوا بُيُوتًا غَيْرَ بُيُوتِكُمْ حَتَّىٰ تَسْتَأْنِسُوا وَتُسَلِّمُوا عَلَىٰ أَهْلِهَا", "bn": "হে মুমিনগণ, তোমরা নিজের ঘর ব্যতীত অন্যের ঘরে প্রবেশ করো না, যতক্ষণ না অনুমতি নাও ও গৃহবাসীদের সালাম দাও।", "ref": "সূরা আন-নূর ২৪:২৭"}, {"id": 4, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "কাউকে সালাম দিলে উত্তরে কী করা উচিত?", "ar": "وَإِذَا حُيِّيتُم بِتَحِيَّةٍ فَحَيُّوا بِأَحْسَنَ مِنْهَا", "bn": "যখন তোমাদের কেউ সালাম দেয়, তখন তার চেয়ে উত্তম ভাষায় উত্তর দাও।", "ref": "সূরা আন-নিসা ৪:৮৬"}, {"id": 8, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অহংকার করে চলাফেরা করা কেন নিষেধ?", "ar": "وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا", "bn": "আর পৃথিবীতে দম্ভভরে চলো না।", "ref": "সূরা আল-ইসরা ১৭:৩৭"}, {"id": 19, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "মুমিনদের চলাফেরায় কেমন নম্রতা থাকা উচিত?", "ar": "وَعِبَادُ الرَّحْمَٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا", "bn": "দয়াময়ের বান্দারা পৃথিবীতে নম্রভাবে চলাফেরা করে।", "ref": "সূরা আল-ফুরকান ২৫:৬৩"}, {"id": 20, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "মূর্খরা কটু কথা বললে একজন মুমিনের উত্তর কেমন হওয়া উচিত?", "ar": "وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا", "bn": "আর মূর্খরা যখন তাদের সাথে অসদাচরণ করে, তখন তারা শান্তির কথা বলে সরে যায়।", "ref": "সূরা আল-ফুরকান ২৫:৬৩"}, {"id": 29, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "মানুষের সাথে কথা বলার সময় কেমন ভাষা ব্যবহার করা উচিত?", "ar": "وَقُولُوا لِلنَّاسِ حُسْنًا", "bn": "আর মানুষের সাথে সুন্দরভাবে কথা বলো।", "ref": "সূরা আল-বাকারা ২:৮৩"}, {"id": 30, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অনর্থক কথাবার্তা থেকে একজন মুমিনের স্বভাব কেমন?", "ar": "وَالَّذِينَ هُمْ عَنِ اللَّغْوِ مُعْرِضُونَ", "bn": "আর যারা অনর্থক কথাবার্তা থেকে বিমুখ থাকে।", "ref": "সূরা আল-মু'মিনুন ২৩:৩"}, {"id": 48, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "কথা বলার সময় কেমন স্পষ্ট ও সঠিক ভাষা ব্যবহার করতে হবে?", "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا سَدِيدًا", "bn": "হে মুমিনগণ, আল্লাহকে ভয় করো এবং সঠিক-স্পষ্ট কথা বলো।", "ref": "সূরা আল-আহযাব ৩৩:৭০"}, {"id": 52, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "সবচেয়ে কঠোর মানুষের সাথেও কেমন ভাষায় কথা বলতে হবে?", "ar": "فَقُولَا لَهُ قَوْلًا لَّيِّنًا لَّعَلَّهُ يَتَذَكَّرُ أَوْ يَخْشَىٰ", "bn": "তোমরা দুজনে তার সাথে নরম ভাষায় কথা বলো, হয়তো সে চিন্তা করবে অথবা ভয় পাবে।", "ref": "সূরা ত্বা-হা ২০:৪৪"}, {"id": 55, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অহংকারবশত মানুষ থেকে মুখ ফিরিয়ে নেওয়া কেমন আচরণ?", "ar": "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ", "bn": "আর অহংকারে মানুষের থেকে তোমার মুখ ফিরিয়ে রেখো না।", "ref": "সূরা লুকমান ৩১:১৮"}, {"id": 72, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "কথা বলার সময় সবসময় কেমন ভাষা বেছে নেওয়া উচিত?", "ar": "وَقُل لِّعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ", "bn": "আমার বান্দাদের বলো, তারা যেন সবচেয়ে উত্তম কথাটি বলে।", "ref": "সূরা আল-ইসরা ১৭:৫৩"}, {"id": 106, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "কঠোর ও রূঢ় স্বভাব মানুষকে দূরে সরিয়ে দেয় কেন?", "ar": "وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ", "bn": "আর যদি তুমি কঠোর ও কঠিন হৃদয়ের হতে, তবে তারা তোমার আশপাশ থেকে সরে যেত।", "ref": "সূরা আলে-ইমরান ৩:১৫৯"}, {"id": 108, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অহংকারী ও গর্বিতদের আল্লাহ কেন পছন্দ করেন না?", "ar": "إِنَّ اللَّهَ لَا يُحِبُّ مَن كَانَ مُخْتَالًا فَخُورًا", "bn": "নিশ্চয় আল্লাহ অহংকারী ও গর্বিতদের পছন্দ করেন না।", "ref": "সূরা আন-নিসা ৪:৩৬"}, {"id": 15, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতার সাথে কথা বলার সময় কেমন আচরণ করতে হবে?", "ar": "فَلَا تَقُل لَّهُمَاۤ أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا", "bn": "তাদের উহ্ শব্দটিও বলো না, ধমক দিয়ো না, বরং তাদের সাথে সম্মানজনক কথা বলো।", "ref": "সূরা আল-ইসরা ১৭:২৩"}, {"id": 36, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতা, আত্মীয়, এতিম, অভাবী ও প্রতিবেশীর প্রতি কেমন আচরণ করতে হবে?", "ar": "وَبِالْوَالِدَيْنِ إِحْسَانًا وَبِذِي الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينِ وَالْجَارِ ذِي الْقُرْبَىٰ", "bn": "পিতামাতার সাথে সদ্ব্যবহার করো, আত্মীয়, এতিম, অভাবী এবং নিকট প্রতিবেশীর সাথেও।", "ref": "সূরা আন-নিসা ৪:৩৬"}, {"id": 47, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "স্বামী-স্ত্রীর মধ্যে কেমন সদ্ব্যবহার থাকা উচিত?", "ar": "وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ", "bn": "আর তোমরা তাদের সাথে সদ্ভাবে জীবনযাপন করো।", "ref": "সূরা আন-নিসা ৪:১৯"}, {"id": 50, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "আত্মীয়তার বন্ধন ছিন্ন করার পরিণতি কী?", "ar": "فَهَلْ عَسَيْتُمْ إِن تَوَلَّيْتُمْ أَن تُفْسِدُوا فِي الْأَرْضِ وَتُقَطِّعُوا أَرْحَامَكُمْ", "bn": "তোমরা কি মুখ ফিরিয়ে নিলে পৃথিবীতে বিপর্যয় ঘটাবে এবং আত্মীয়তার বন্ধন ছিন্ন করবে?", "ref": "সূরা মুহাম্মাদ ৪৭:২২"}, {"id": 61, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতা অবিশ্বাসী হলেও তাদের সাথে কেমন ব্যবহার করতে হবে?", "ar": "وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا", "bn": "আর পৃথিবীতে তাদের সাথে সদ্ভাবে সঙ্গ দাও।", "ref": "সূরা লুকমান ৩১:১৫"}, {"id": 66, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "বিয়েতে নারীদের মোহর কীভাবে দিতে হবে?", "ar": "وَآتُوا النِّسَاءَ صَدُقَاتِهِنَّ نِحْلَةً", "bn": "আর নারীদের তাদের মোহর সন্তুষ্টচিত্তে প্রদান করো।", "ref": "সূরা আন-নিসা ৪:৪"}, {"id": 83, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "দারিদ্র্যের ভয়ে সন্তান হত্যা করা কেন নিষেধ?", "ar": "وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ ۖ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ", "bn": "দারিদ্র্যের ভয়ে তোমাদের সন্তানদের হত্যা করো না; আমিই তাদের ও তোমাদের জীবিকা দিই।", "ref": "সূরা আল-ইসরা ১৭:৩১"}, {"id": 89, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতার প্রতি নম্রতা প্রকাশের ভাষা কেমন হওয়া উচিত?", "ar": "وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ", "bn": "আর দয়াপরবশ হয়ে তাদের সামনে নম্রতার ডানা নামিয়ে দাও।", "ref": "সূরা আল-ইসরা ১৭:২৪"}, {"id": 90, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতার জন্য কোন দোয়া করার শিক্ষা দেওয়া হয়েছে?", "ar": "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", "bn": "হে আমার প্রভু, তাদের প্রতি দয়া করো, যেমন তারা আমাকে ছোটবেলায় লালন-পালন করেছে।", "ref": "সূরা আল-ইসরা ১৭:২৪"}, {"id": 7, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "রাগ এলে একজন মুমিনের কী করা উচিত?", "ar": "وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ", "bn": "যারা রাগ সংবরণ করে এবং মানুষকে ক্ষমা করে দেয়।", "ref": "সূরা আলে-ইমরান ৩:১৩৪"}, {"id": 9, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "কারো পেছনে কুৎসা করা কেমন অপরাধ?", "ar": "وَلَا يَغْتَب بَّعْضُكُم بَعْضًا", "bn": "তোমাদের কেউ যেন অন্যের গীবত না করে।", "ref": "সূরা আল-হুজুরাত ৪৯:১২"}, {"id": 10, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "অকারণ সন্দেহ করা থেকে কেন বিরত থাকতে হবে?", "ar": "اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ", "bn": "তোমরা অধিকাংশ ধারণা-সন্দেহ থেকে দূরে থাকো।", "ref": "সূরা আল-হুজুরাত ৪৯:১২"}, {"id": 11, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "অন্যকে নিয়ে ঠাট্টা-বিদ্রুপ করা কেন অনুচিত?", "ar": "لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ", "bn": "কোনো সম্প্রদায় যেন অন্য সম্প্রদায়কে নিয়ে উপহাস না করে।", "ref": "সূরা আল-হুজুরাত ৪৯:১১"}, {"id": 22, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "দুই ভাইয়ের মাঝে বিবাদ হলে কী করণীয়?", "ar": "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ", "bn": "মুমিনরা পরস্পর ভাই ভাই, কাজেই তোমাদের দুই ভাইয়ের মধ্যে মীমাংসা করে দাও।", "ref": "সূরা আল-হুজুরাত ৪৯:১০"}, {"id": 28, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "কেউ খারাপ ব্যবহার করলে ক্ষমা করার প্রতিদান কী?", "ar": "فَمَنْ عَفَا وَأَصْلَحَ فَأَجْرُهُ عَلَى اللَّهِ", "bn": "যে ক্ষমা করে ও মীমাংসা করে নেয়, তার প্রতিদান আল্লাহর কাছে রয়েছে।", "ref": "সূরা আশ-শুরা ৪২:৪০"}, {"id": 41, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "একে অপরকে তাকওয়া ও সৎকাজে সহযোগিতা করার নির্দেশ কী বলে?", "ar": "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ", "bn": "তোমরা সৎকর্ম ও তাকওয়ায় একে অপরকে সাহায্য করো, পাপ ও সীমালঙ্ঘনে সাহায্য করো না।", "ref": "সূরা আল-মায়িদা ৫:২"}, {"id": 44, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "কারো দোষ অনুসন্ধান করা থেকে কেন বিরত থাকতে হবে?", "ar": "وَلَا تَجَسَّسُوا", "bn": "আর তোমরা একে অপরের গোপন বিষয় খুঁজে বেড়িয়ো না।", "ref": "সূরা আল-হুজুরাত ৪৯:১২"}, {"id": 45, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "একে অপরকে কটু নামে ডাকা কেমন নিষিদ্ধ কাজ?", "ar": "وَلَا تَنَابَزُوا بِالْأَلْقَابِ", "bn": "আর একে অপরকে মন্দ উপনামে ডেকো না।", "ref": "সূরা আল-হুজুরাত ৪৯:১১"}, {"id": 53, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "অন্যের ধর্মবিশ্বাস নিয়ে গালমন্দ করা কেন নিষেধ?", "ar": "وَلَا تَسُبُّوا الَّذِينَ يَدْعُونَ مِن دُونِ اللَّهِ", "bn": "আর তোমরা তাদের গালমন্দ করো না, যাদের তারা আল্লাহ ছাড়া ডাকে।", "ref": "সূরা আল-আনআম ৬:১০৮"}, {"id": 73, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "মানুষের মধ্যে মীমাংসা করার পথে শপথকে অজুহাত বানানো কেন নিষেধ?", "ar": "وَلَا تَجْعَلُوا اللَّهَ عُرْضَةً لِّأَيْمَانِكُمْ أَن تَبَرُّوا وَتَتَّقُوا وَتُصْلِحُوا بَيْنَ النَّاسِ", "bn": "আল্লাহর নামকে এমন শপথের অজুহাত বানিয়ো না যা সৎকর্ম, তাকওয়া ও মানুষের মধ্যে মীমাংসায় বাধা দেয়।", "ref": "সূরা আল-বাকারা ২:২২৪"}, {"id": 74, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "কোনো সংবাদ শোনার পর কী করণীয়?", "ar": "إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا", "bn": "যদি কোনো সত্যত্যাগী ব্যক্তি তোমাদের কাছে কোনো সংবাদ নিয়ে আসে, তবে তা যাচাই করে নাও।", "ref": "সূরা আল-হুজুরাত ৪৯:৬"}, {"id": 80, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "শত্রুর সাথে কেমন আচরণ করলে সে বন্ধুতে পরিণত হতে পারে?", "ar": "ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ", "bn": "তুমি উত্তম আচরণ দিয়ে প্রতিহত করো; তখন দেখবে যার সাথে তোমার শত্রুতা ছিল, সে যেন ঘনিষ্ঠ বন্ধু হয়ে গেছে।", "ref": "সূরা ফুসসিলাত ৪১:৩৪"}, {"id": 87, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "দুই পক্ষের বিবাদে মীমাংসা করার নির্দেশ কী?", "ar": "وَإِن طَائِفَتَانِ مِنَ الْمُؤْمِنِينَ اقْتَتَلُوا فَأَصْلِحُوا بَيْنَهُمَا", "bn": "আর যদি মুমিনদের দুটি দল পরস্পর বিবাদে লিপ্ত হয়, তবে তাদের মধ্যে মীমাংসা করিয়ে দাও।", "ref": "সূরা আল-হুজুরাত ৪৯:৯"}, {"id": 88, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "গোপন আলোচনার মধ্যে কোনগুলো কল্যাণকর?", "ar": "لَّا خَيْرَ فِي كَثِيرٍ مِّن نَّجْوَاهُمْ إِلَّا مَنْ أَمَرَ بِصَدَقَةٍ أَوْ مَعْرُوفٍ أَوْ إِصْلَاحٍ بَيْنَ النَّاسِ", "bn": "তাদের অধিকাংশ গোপন আলোচনায় কল্যাণ নেই, তবে যে দান, সৎকাজ বা মানুষের মধ্যে মীমাংসার কথা বলে, তার কথা ব্যতীত।", "ref": "সূরা আন-নিসা ৪:১১৪"}, {"id": 100, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "আল্লাহর প্রতি অবিশ্বাসী হলেও শত্রুভাবাপন্ন নয় এমন জনের সাথে সদাচরণ ছেড়ে না দেওয়ার শিক্ষা কী?", "ar": "لَا يَنْهَاكُمُ اللَّهُ عَنِ الَّذِينَ لَمْ يُقَاتِلُوكُمْ فِي الدِّينِ أَن تَبَرُّوهُمْ وَتُقْسِطُوا إِلَيْهِمْ", "bn": "যারা ধর্মের ব্যাপারে তোমাদের সাথে যুদ্ধ করেনি, আল্লাহ তাদের সাথে সদ্ব্যবহার ও ন্যায়বিচার করতে নিষেধ করেন না।", "ref": "সূরা আল-মুমতাহিনা ৬০:৮"}, {"id": 107, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "সিদ্ধান্ত নেওয়ার ক্ষেত্রে অন্যদের সাথে পরামর্শ করার নির্দেশ কী?", "ar": "وَشَاوِرْهُمْ فِي الْأَمْرِ", "bn": "আর কাজের ব্যাপারে তাদের সাথে পরামর্শ করো।", "ref": "সূরা আলে-ইমরান ৩:১৫৯"}, {"id": 113, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "একে অপরকে দোষারোপ বা খুঁত খোঁজা কেন নিষেধ?", "ar": "وَلَا تَلْمِزُوا أَنفُسَكُمْ", "bn": "আর তোমরা একে অপরের দোষ ধরো না।", "ref": "সূরা আল-হুজুরাত ৪৯:১১"}, {"id": 117, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "অন্যের ব্যাপারে প্রকাশ্যে মন্দ কথা বলা আল্লাহ কেন পছন্দ করেন না?", "ar": "لَّا يُحِبُّ اللَّهُ الْجَهْرَ بِالسُّوءِ مِنَ الْقَوْلِ إِلَّا مَن ظُلِمَ", "bn": "আল্লাহ প্রকাশ্যে মন্দ কথা বলা পছন্দ করেন না, তবে যে অত্যাচারিত হয়েছে, তার কথা ভিন্ন।", "ref": "সূরা আন-নিসা ৪:১৪৮"}, {"id": 12, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "সত্যবাদীদের সঙ্গে থাকার নির্দেশ কী বলে?", "ar": "كُونُوا مَعَ الصَّادِقِينَ", "bn": "তোমরা সত্যবাদীদের সাথে থাকো।", "ref": "সূরা আত-তাওবা ৯:১১৯"}, {"id": 13, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "আমানত ও প্রতিশ্রুতি রক্ষা করা কেমন বৈশিষ্ট্য?", "ar": "وَالَّذِينَ هُمْ لِأَمَانَاتِهِمْ وَعَهْدِهِمْ رَاعُونَ", "bn": "আর যারা নিজেদের আমানত ও প্রতিশ্রুতি যত্নসহকারে রক্ষা করে।", "ref": "সূরা আল-মু'মিনুন ২৩:৮"}, {"id": 14, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "মাপে ও ওজনে কেমন ন্যায়পরায়ণতা রাখতে হবে?", "ar": "وَأَوْفُوا الْكَيْلَ إِذَا كِلْتُمْ وَزِنُوا بِالْقِسْطَاسِ الْمُسْتَقِيمِ", "bn": "যখন মাপো, পূর্ণ মাপে মাপো এবং সঠিক দাঁড়িপাল্লায় ওজন করো।", "ref": "সূরা আল-ইসরা ১৭:৩৫"}, {"id": 21, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "আমানত কাদের কাছে ফিরিয়ে দিতে হবে?", "ar": "إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا", "bn": "নিশ্চয় আল্লাহ তোমাদের নির্দেশ দিচ্ছেন, আমানত তার হকদারদের কাছে ফিরিয়ে দিতে।", "ref": "সূরা আন-নিসা ৪:৫৮"}, {"id": 23, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "মিথ্যা সাক্ষ্য থেকে দূরে থাকা কেন জরুরি?", "ar": "وَالَّذِينَ لَا يَشْهَدُونَ الزُّورَ", "bn": "আর যারা মিথ্যা সাক্ষ্যে উপস্থিত থাকে না।", "ref": "সূরা আল-ফুরকান ২৫:৭২"}, {"id": 32, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "প্রতিশ্রুতি দিলে তা রক্ষা করা কেন গুরুত্বপূর্ণ?", "ar": "وَأَوْفُوا بِالْعَهْدِ ۖ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا", "bn": "আর প্রতিশ্রুতি পূর্ণ করো, নিশ্চয় প্রতিশ্রুতি সম্পর্কে জিজ্ঞাসা করা হবে।", "ref": "সূরা আল-ইসরা ১৭:৩৪"}, {"id": 33, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "না জেনে কোনো বিষয়ে মন্তব্য করা কেন অনুচিত?", "ar": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ", "bn": "যে বিষয়ে তোমার জ্ঞান নেই, তার পিছনে ছুটো না।", "ref": "সূরা আল-ইসরা ১৭:৩৬"}, {"id": 34, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "নিজের বিরুদ্ধে গেলেও ন্যায়বিচার করা কেন জরুরি?", "ar": "كُونُوا قَوَّامِينَ بِالْقِسْطِ شُهَدَاءَ لِلَّهِ وَلَوْ عَلَىٰ أَنفُسِكُمْ", "bn": "তোমরা ন্যায়ের উপর দৃঢ়প্রতিষ্ঠ থাকো, আল্লাহর জন্য সাক্ষ্যদাতা হও, যদিও তা নিজেদের বিরুদ্ধে যায়।", "ref": "সূরা আন-নিসা ৪:১৩৫"}, {"id": 42, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "ওজনে কম দেওয়া বা প্রতারণা করা কেমন গুরুতর অপরাধ?", "ar": "وَيْلٌ لِّلْمُطَفِّفِينَ", "bn": "দুর্ভোগ তাদের জন্য, যারা মাপে কম দেয়।", "ref": "সূরা আল-মুতাফফিফীন ৮৩:১"}, {"id": 51, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "যেকোনো কাজ সঠিক পথে ও পদ্ধতিতে করার শিক্ষা কী?", "ar": "وَلَيْسَ الْبِرُّ بِأَن تَأْتُوا الْبُيُوتَ مِن ظُهُورِهَا", "bn": "সৎকর্ম এই নয় যে, তোমরা ঘরে পেছনের দিক দিয়ে প্রবেশ করবে; বরং যে তাকওয়া অবলম্বন করে, সেই প্রকৃত সৎকর্মশীল।", "ref": "সূরা আল-বাকারা ২:১৮৯"}, {"id": 54, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "ব্যবসায়ে মাপে পূর্ণতা রাখা কেন জরুরি?", "ar": "أَوْفُوا الْكَيْلَ وَلَا تَكُونُوا مِنَ الْمُخْسِرِينَ", "bn": "তোমরা মাপ পূর্ণ করো, আর ক্ষতিগ্রস্তকারীদের অন্তর্ভুক্ত হোয়ো না।", "ref": "সূরা আশ-শুআরা ২৬:১৮১"}, {"id": 59, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "কথা বললে কেমন ন্যায়পরায়ণতা বজায় রাখতে হবে, এমনকি আত্মীয়ের বিরুদ্ধে হলেও?", "ar": "وَإِذَا قُلْتُمْ فَاعْدِلُوا وَلَوْ كَانَ ذَا قُرْبَىٰ", "bn": "আর যখন তোমরা কথা বলবে, ন্যায়সঙ্গতভাবে বলবে, এমনকি তা যদি আত্মীয়ের বিরুদ্ধেও হয়।", "ref": "সূরা আল-আনআম ৬:১৫২"}, {"id": 62, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "প্রতিশ্রুতি ও শপথ দৃঢ় করার পর তা ভঙ্গ করা কেন নিষেধ?", "ar": "وَأَوْفُوا بِعَهْدِ اللَّهِ إِذَا عَاهَدتُّمْ وَلَا تَنقُضُوا الْأَيْمَانَ بَعْدَ تَوْكِيدِهَا", "bn": "আল্লাহর সাথে প্রতিশ্রুতি করলে তা পূর্ণ করো, আর দৃঢ় করার পর শপথ ভঙ্গ করো না।", "ref": "সূরা আন-নাহল ১৬:৯১"}, {"id": 75, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "আল্লাহ কী কী নির্দেশ দেন এবং কী কী নিষেধ করেন?", "ar": "إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ وَإِيتَاءِ ذِي الْقُرْبَىٰ وَيَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ وَالْبَغْيِ", "bn": "নিশ্চয় আল্লাহ ন্যায়বিচার, সদাচরণ ও আত্মীয়-স্বজনকে দানের নির্দেশ দেন এবং অশ্লীলতা, মন্দ কাজ ও সীমালঙ্ঘন থেকে নিষেধ করেন।", "ref": "সূরা আন-নাহল ১৬:৯০"}, {"id": 104, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "সাক্ষ্য গোপন করা কেন গুরুতর পাপ?", "ar": "وَلَا تَكْتُمُوا الشَّهَادَةَ ۚ وَمَن يَكْتُمْهَا فَإِنَّهُ آثِمٌ قَلْبُهُ", "bn": "সাক্ষ্য গোপন করো না, যে তা গোপন করে তার হৃদয় পাপী।", "ref": "সূরা আল-বাকারা ২:২৮৩"}, {"id": 111, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "কোনো জাতির প্রতি শত্রুতা থাকলেও ন্যায়বিচার থেকে সরে আসা কেন নিষেধ?", "ar": "وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا ۚ اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ", "bn": "কোনো জাতির প্রতি শত্রুতা যেন তোমাদের ন্যায়বিচার থেকে বিরত না রাখে; ন্যায়বিচার করো, এটিই তাকওয়ার নিকটতম পথ।", "ref": "সূরা আল-মায়িদা ৫:৮"}, {"id": 5, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "খাওয়া-দাওয়ায় কতটুকু সীমা রাখা উচিত?", "ar": "وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا", "bn": "খাও এবং পান করো, কিন্তু অপচয় করো না।", "ref": "সূরা আল-আ'রাফ ৭:৩১"}, {"id": 6, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "ধনসম্পদ অপচয় করা কেমন কাজ?", "ar": "وَلَا تُبَذِّرْ تَبْذِيرًا", "bn": "আর তুমি অপব্যয় করো না।", "ref": "সূরা আল-ইসরা ১৭:২৬"}, {"id": 16, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "অভাবীকে দান করার পর কী বলা বা করা থেকে বিরত থাকতে হবে?", "ar": "لَا تُبْطِلُوا صَدَقَاتِكُم بِالْمَنِّ وَالْأَذَىٰ", "bn": "তোমরা দান করার পর খোঁটা দিয়ে ও কষ্ট দিয়ে তোমাদের দানকে নষ্ট করো না।", "ref": "সূরা আল-বাকারা ২:২৬৪"}, {"id": 24, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "সচ্ছলতা ও অসচ্ছলতা—উভয় অবস্থাতেই কেমন স্বভাব রাখা উচিত?", "ar": "الَّذِينَ يُنفِقُونَ فِي السَّرَّاءِ وَالضَّرَّاءِ", "bn": "যারা স্বচ্ছলতায় ও কষ্টের সময়েও দান করে।", "ref": "সূরা আলে-ইমরান ৩:১৩৪"}, {"id": 31, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "খরচের ক্ষেত্রে কেমন ভারসাম্য রাখা উচিত?", "ar": "وَلَا تَجْعَلْ يَدَكَ مَغْلُولَةً إِلَىٰ عُنُقِكَ وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ", "bn": "তোমার হাতকে একেবারে কৃপণের মতো বেঁধে রেখো না, আবার একেবারে উজাড় করেও দিয়ো না।", "ref": "সূরা আল-ইসরা ১৭:২৯"}, {"id": 35, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "এতিমের সম্পদ অন্যায়ভাবে ভোগ করা কেমন পরিণতি ডেকে আনে?", "ar": "إِنَّ الَّذِينَ يَأْكُلُونَ أَمْوَالَ الْيَتَامَىٰ ظُلْمًا", "bn": "যারা অন্যায়ভাবে এতিমদের সম্পদ গ্রাস করে।", "ref": "সূরা আন-নিসা ৪:১০"}, {"id": 37, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "খরচের ক্ষেত্রে অপচয় ও কৃপণতার মাঝামাঝি অবস্থান কেমন হওয়া উচিত?", "ar": "وَالَّذِينَ إِذَا أَنفَقُوا لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا", "bn": "আর যারা ব্যয় করার সময় অপব্যয়ও করে না, কৃপণতাও করে না, বরং উভয়ের মাঝামাঝি একটি সংযত পথ অবলম্বন করে।", "ref": "সূরা আল-ফুরকান ২৫:৬৭"}, {"id": 40, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "জাকাত আদায় করা বিশ্বাসীদের কেমন বৈশিষ্ট্য?", "ar": "وَالَّذِينَ هُمْ لِلزَّكَاةِ فَاعِلُونَ", "bn": "আর যারা জাকাত আদায়ে সচেষ্ট থাকে।", "ref": "সূরা আল-মু'মিনুন ২৩:৪"}, {"id": 49, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "ভালোবাসা সত্ত্বেও অভাবীকে খাওয়ানো কেমন গুণ?", "ar": "وَيُطْعِمُونَ الطَّعَامَ عَلَىٰ حُبِّهِ مِسْكِينًا وَيَتِيمًا وَأَسِيرًا", "bn": "আর তারা খাদ্যের প্রতি ভালোবাসা সত্ত্বেও অভাবী, এতিম ও বন্দিকে আহার করায়।", "ref": "সূরা আল-ইনসান ৭৬:৮"}, {"id": 60, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "নিজের অভাব থাকা সত্ত্বেও অন্যকে প্রাধান্য দেওয়া কেমন মহৎ গুণ?", "ar": "وَيُؤْثِرُونَ عَلَىٰ أَنفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ", "bn": "আর তারা নিজেদের প্রয়োজন থাকা সত্ত্বেও অন্যকে নিজেদের চেয়ে প্রাধান্য দেয়।", "ref": "সূরা আল-হাশর ৫৯:৯"}, {"id": 63, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "এতিমের সাথে কেমন আচরণ করা উচিত নয়?", "ar": "فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ", "bn": "সুতরাং এতিমের প্রতি কঠোরতা করো না।", "ref": "সূরা আদ-দুহা ৯৩:৯"}, {"id": 64, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "সাহায্যপ্রার্থীকে ফিরিয়ে দেওয়ার সময় কেমন আচরণ এড়িয়ে চলতে হবে?", "ar": "وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ", "bn": "আর যে সাহায্য চায়, তাকে ধমক দিয়ো না।", "ref": "সূরা আদ-দুহা ৯৩:১০"}, {"id": 65, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "সম্পদ জমা করে রেখে আল্লাহর পথে ব্যয় না করার পরিণতি কী?", "ar": "وَالَّذِينَ يَكْنِزُونَ الذَّهَبَ وَالْفِضَّةَ وَلَا يُنفِقُونَهَا فِي سَبِيلِ اللَّهِ فَبَشِّرْهُم بِعَذَابٍ أَلِيمٍ", "bn": "আর যারা সোনা-রুপা জমা করে রাখে এবং আল্লাহর পথে ব্যয় করে না, তাদের যন্ত্রণাদায়ক শাস্তির সুসংবাদ দাও।", "ref": "সূরা আত-তাওবা ৯:৩৪"}, {"id": 77, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "গোপনে অভাবীকে দান করার মধ্যে কী উত্তমতা আছে?", "ar": "وَإِن تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَّكُمْ", "bn": "আর যদি তোমরা তা গোপনে দান করো, তা তোমাদের জন্য আরও উত্তম।", "ref": "সূরা আল-বাকারা ২:২৭১"}, {"id": 78, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "কষ্ট দিয়ে দান করার চেয়ে কোনটি উত্তম?", "ar": "قَوْلٌ مَّعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِّن صَدَقَةٍ يَتْبَعُهَا أَذًى", "bn": "সদয় কথা ও ক্ষমা, কষ্টদায়ক দানের চেয়ে উত্তম।", "ref": "সূরা আল-বাকারা ২:২৬৩"}, {"id": 81, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "অন্যকে যা দেওয়া হয়েছে তা পাওয়ার আকাঙ্ক্ষা করা কেন অনুচিত?", "ar": "وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ", "bn": "আল্লাহ তোমাদের একে অপরের উপর যে মর্যাদা দিয়েছেন, তার জন্য লালসা করো না।", "ref": "সূরা আন-নিসা ৪:৩২"}, {"id": 91, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "সামর্থ্য না থাকলে অভাবীকে কীভাবে ফিরিয়ে দিতে হবে?", "ar": "فَقُل لَّهُمْ قَوْلًا مَّيْسُورًا", "bn": "তবে তাদের সাথে নম্র ও আশাব্যঞ্জক কথা বলো।", "ref": "সূরা আল-ইসরা ১৭:২৮"}, {"id": 93, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "পারস্পরিক সম্মতি ছাড়া অন্যের সম্পদ ভোগ করা কেন নিষেধ?", "ar": "لَا تَأْكُلُوا أَمْوَالَكُم بَيْنَكُم بِالْبَاطِلِ إِلَّا أَن تَكُونَ تِجَارَةً عَن تَرَاضٍ مِّنكُمْ", "bn": "তোমরা একে অপরের সম্পদ অন্যায়ভাবে ভোগ করো না, তবে পারস্পরিক সম্মতিতে ব্যবসা হলে ভিন্ন কথা।", "ref": "সূরা আন-নিসা ৪:২৯"}, {"id": 94, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "আত্মীয়, অভাবী ও মুসাফিরের হক কীভাবে আদায় করতে হবে?", "ar": "وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ وَالْمِسْكِينَ وَابْنَ السَّبِيلِ", "bn": "আত্মীয়কে তার হক দাও, এবং অভাবী ও মুসাফিরকেও।", "ref": "সূরা আল-ইসরা ১৭:২৬"}, {"id": 95, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "এতিমকে তাড়িয়ে দেওয়া ও অভাবীকে খাওয়ানোয় উৎসাহিত না করা কেমন স্বভাবের লক্ষণ?", "ar": "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ", "bn": "সেই তো সে ব্যক্তি, যে এতিমকে রূঢ়ভাবে তাড়িয়ে দেয় এবং অভাবীকে খাওয়াতে উৎসাহিত করে না।", "ref": "সূরা আল-মাউন ১০৭:২-৩"}, {"id": 96, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "ছোটখাটো সাহায্য থেকেও বিরত থাকা কেমন নিন্দনীয় স্বভাব?", "ar": "وَيَمْنَعُونَ الْمَاعُونَ", "bn": "আর তারা সাধারণ ছোটখাটো সাহায্য দিতেও বাধা দেয়।", "ref": "সূরা আল-মাউন ১০৭:৭"}, {"id": 99, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "মুক্তিপ্রার্থী দাস-দাসীর সাথে কেমন সহযোগিতা করতে হবে?", "ar": "وَآتُوهُم مِّن مَّالِ اللَّهِ الَّذِي آتَاكُمْ", "bn": "আল্লাহ তোমাদের যে সম্পদ দিয়েছেন, তা থেকে তাদের কিছু দাও।", "ref": "সূরা আন-নূর ২৪:৩৩"}, {"id": 103, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "ঋণ লেনদেনের সময় কী করে রাখা উচিত?", "ar": "إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰ أَجَلٍ مُّسَمًّى فَاكْتُبُوهُ", "bn": "যখন তোমরা নির্দিষ্ট মেয়াদে ঋণের লেনদেন করো, তখন তা লিখে রাখো।", "ref": "সূরা আল-বাকারা ২:২৮২"}, {"id": 25, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "কৃতজ্ঞতা প্রকাশ করলে কী প্রতিশ্রুতি দেওয়া হয়েছে?", "ar": "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", "bn": "যদি তোমরা কৃতজ্ঞতা প্রকাশ করো, তবে আমি নিশ্চয়ই তোমাদের বাড়িয়ে দেব।", "ref": "সূরা ইবরাহীম ১৪:৭"}, {"id": 26, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আল্লাহর ওপর ভরসা করলে কী হয়?", "ar": "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", "bn": "আর যে আল্লাহর ওপর ভরসা করে, তার জন্য তিনিই যথেষ্ট।", "ref": "সূরা আত-তালাক ৬৫:৩"}, {"id": 27, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আন্তরিক তওবা কাকে বলে?", "ar": "تُوبُوا إِلَى اللَّهِ تَوْبَةً نَّصُوحًا", "bn": "তোমরা আল্লাহর কাছে একনিষ্ঠ তওবা করো।", "ref": "সূরা আত-তাহরীম ৬৬:৮"}, {"id": 39, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নামাজে বিনয়ী থাকার গুরুত্ব কী?", "ar": "الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ", "bn": "যারা নিজেদের নামাজে বিনীত ও একাগ্র থাকে।", "ref": "সূরা আল-মু'মিনুন ২৩:২"}, {"id": 43, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নিজের ভুল স্বীকার করে ক্ষমা চাওয়ার দৃষ্টান্ত কী?", "ar": "رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ", "bn": "হে আমাদের প্রভু, আমরা নিজেদের প্রতি অন্যায় করেছি; যদি তুমি আমাদের ক্ষমা না করো ও দয়া না করো, তবে আমরা নিশ্চয়ই ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হব।", "ref": "সূরা আল-আ'রাফ ৭:২৩"}, {"id": 56, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "সকাল-সন্ধ্যা আল্লাহকে স্মরণকারীদের সঙ্গ কেন গুরুত্বপূর্ণ?", "ar": "وَاصْبِرْ نَفْسَكَ مَعَ الَّذِينَ يَدْعُونَ رَبَّهُم بِالْغَدَاةِ وَالْعَشِيِّ", "bn": "তুমি নিজেকে তাদের সঙ্গে ধরে রাখো, যারা সকাল-সন্ধ্যা তাদের প্রভুকে ডাকে।", "ref": "সূরা আল-কাহফ ১৮:২৮"}, {"id": 57, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "জীবিকা নিয়ে দুশ্চিন্তার বদলে কোন বিশ্বাস রাখা উচিত?", "ar": "وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا", "bn": "পৃথিবীতে এমন কোনো প্রাণী নেই, যার জীবিকার দায়িত্ব আল্লাহর উপর নয়।", "ref": "সূরা হুদ ১১:৬"}, {"id": 58, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নিজের ভুলের কারণে হতাশ হওয়া কেন অনুচিত?", "ar": "لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ", "bn": "তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না।", "ref": "সূরা আয-যুমার ৩৯:৫৩"}, {"id": 79, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আল্লাহ কাদের ভালোবাসেন?", "ar": "وَيُحِبُّ الْمُتَطَهِّرِينَ", "bn": "আর তিনি পবিত্রতা অবলম্বনকারীদের ভালোবাসেন।", "ref": "সূরা আল-বাকারা ২:২২২"}, {"id": 82, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "জ্ঞান বৃদ্ধির জন্য কোন দোয়া শেখানো হয়েছে?", "ar": "وَقُل رَّبِّ زِدْنِي عِلْمًا", "bn": "আর বলো, হে আমার প্রভু, আমার জ্ঞান বৃদ্ধি করে দাও।", "ref": "সূরা ত্বা-হা ২০:১১৪"}, {"id": 92, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নামাজ মানুষকে কী থেকে বিরত রাখে?", "ar": "إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ", "bn": "নিশ্চয় নামাজ অশ্লীলতা ও মন্দ কাজ থেকে বিরত রাখে।", "ref": "সূরা আল-আনকাবুত ২৯:৪৫"}, {"id": 97, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নামাজে অমনোযোগী ও দেখানোর উদ্দেশ্যে নামাজ পড়া কেমন নিন্দনীয়?", "ar": "الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ", "bn": "যারা নিজেদের নামাজ সম্পর্কে উদাসীন থাকে।", "ref": "সূরা আল-মাউন ১০৭:৫"}, {"id": 98, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নামাজ প্রতিষ্ঠা ও জাকাত আদায়ের পাশাপাশি আর কী করতে বলা হয়েছে?", "ar": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ", "bn": "নামাজ প্রতিষ্ঠা করো, জাকাত দাও এবং রুকুকারীদের সাথে রুকু করো।", "ref": "সূরা আল-বাকারা ২:৪৩"}, {"id": 101, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "মসজিদে যাওয়ার সময় কেমন পোশাক পরিধান করা উচিত?", "ar": "يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ", "bn": "হে আদম সন্তানগণ, প্রতিটি উপাসনাস্থলে যাওয়ার সময় তোমাদের শালীন পোশাক পরিধান করো।", "ref": "সূরা আল-আ'রাফ ৭:৩১"}, {"id": 102, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "মানুষের জন্য সবচেয়ে উত্তম পোশাক কোনটি?", "ar": "وَلِبَاسُ التَّقْوَىٰ ذَٰلِكَ خَيْرٌ", "bn": "আর তাকওয়ার পোশাকই সর্বোত্তম।", "ref": "সূরা আল-আ'রাফ ৭:২৬"}, {"id": 114, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আগামীকালের জন্য আজ কী ভাবা উচিত?", "ar": "وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ", "bn": "প্রত্যেকের উচিত ভেবে দেখা, আগামীকালের জন্য সে কী পাঠিয়েছে।", "ref": "সূরা আল-হাশর ৫৯:১৮"}, {"id": 119, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আল্লাহকে ভুলে যাওয়ার পরিণতি কী হতে পারে?", "ar": "وَلَا تَكُونُوا كَالَّذِينَ نَسُوا اللَّهَ فَأَنسَاهُمْ أَنفُسَهُمْ", "bn": "তাদের মতো হোয়ো না, যারা আল্লাহকে ভুলে গেছে, ফলে আল্লাহ তাদের নিজেদের থেকেই ভুলিয়ে দিয়েছেন।", "ref": "সূরা আল-হাশর ৫৯:১৯"}, {"id": 3, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "চোখের দৃষ্টি কীভাবে সংযত রাখতে হয়?", "ar": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ", "bn": "মুমিন পুরুষদের বলো, তারা যেন তাদের দৃষ্টি সংযত রাখে।", "ref": "সূরা আন-নূর ২৪:৩০"}, {"id": 38, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "আমানতদারির সাথে সম্পর্কিত বিশ্বাসীদের আরেকটি গুণ কী?", "ar": "وَالَّذِينَ هُمْ لِفُرُوجِهِمْ حَافِظُونَ", "bn": "আর যারা নিজেদের লজ্জাস্থান হেফাজত করে চলে।", "ref": "সূরা আল-মু'মিনুন ২৩:৫"}, {"id": 46, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "মুমিন নারীদের দৃষ্টি সংযত রাখার নির্দেশ কী?", "ar": "وَقُل لِّلْمُؤْمِنَاتِ يَغْضُضْنَ مِنْ أَبْصَارِهِنَّ", "bn": "মুমিন নারীদের বলো, তারা যেন নিজেদের দৃষ্টি সংযত রাখে।", "ref": "সূরা আন-নূর ২৪:৩১"}, {"id": 76, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "নারীদের পর্দা ও শালীন পোশাকের নির্দেশ কী?", "ar": "يُدْنِينَ عَلَيْهِنَّ مِن جَلَابِيبِهِنَّ", "bn": "তারা যেন নিজেদের উপর তাদের চাদর টেনে নেয়।", "ref": "সূরা আল-আহযাব ৩৩:৫৯"}, {"id": 84, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "ব্যভিচারের কাছেও কেন যাওয়া নিষেধ?", "ar": "وَلَا تَقْرَبُوا الزِّنَا إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا", "bn": "আর ব্যভিচারের কাছেও যেয়ো না, নিশ্চয় তা অশ্লীল কাজ এবং নিকৃষ্ট পথ।", "ref": "সূরা আল-ইসরা ১৭:৩২"}, {"id": 85, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "মানুষের প্রাণ হত্যা করা কেন নিষিদ্ধ করা হয়েছে?", "ar": "وَلَا تَقْتُلُوا النَّفْسَ الَّتِي حَرَّمَ اللَّهُ إِلَّا بِالْحَقِّ", "bn": "আল্লাহ যে প্রাণ হত্যা নিষিদ্ধ করেছেন, তা ন্যায়সঙ্গত কারণ ছাড়া হত্যা করো না।", "ref": "সূরা আল-ইসরা ১৭:৩৩"}, {"id": 86, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "নিজেকে ধ্বংসের মুখে ঠেলে দেওয়া কেন নিষেধ?", "ar": "وَأَنفِقُوا فِي سَبِيلِ اللَّهِ وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى التَّهْلُكَةِ وَأَحْسِنُوا", "bn": "আল্লাহর পথে ব্যয় করো এবং নিজেদের হাতে নিজেদের ধ্বংসের দিকে ঠেলে দিয়ো না; আর সৎকাজ করো।", "ref": "সূরা আল-বাকারা ২:১৯৫"}, {"id": 17, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "কষ্টের সময় কীসের সাহায্য নিতে হবে?", "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ", "bn": "হে মুমিনগণ, তোমরা ধৈর্য ও নামাজের মাধ্যমে সাহায্য প্রার্থনা করো।", "ref": "সূরা আল-বাকারা ২:১৫৩"}, {"id": 18, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "কঠিন সময়ে মন খারাপ হলে কোন সুসংবাদ মনে রাখা উচিত?", "ar": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", "bn": "নিশ্চয় কষ্টের সাথে স্বস্তি রয়েছে।", "ref": "সূরা আশ-শারহ ৯৪:৫"}, {"id": 67, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "বিপদ-আপদে ও কষ্টের সময় প্রকৃত সৎকর্মশীলদের বৈশিষ্ট্য কী?", "ar": "وَالصَّابِرِينَ فِي الْبَأْسَاءِ وَالضَّرَّاءِ وَحِينَ الْبَأْسِ", "bn": "আর যারা অভাবে, রোগ-শোকে ও সংকটকালে ধৈর্য ধরে।", "ref": "সূরা আল-বাকারা ২:১৭৭"}, {"id": 68, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "বিপদে পড়লে একজন মুমিনের মুখে কী উচ্চারিত হওয়া উচিত?", "ar": "إِذَا أَصَابَتْهُم مُّصِيبَةٌ قَالُوا إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ", "bn": "যখন তাদের উপর কোনো বিপদ আসে, তারা বলে—আমরা আল্লাহরই, আর আমরা তাঁরই দিকে প্রত্যাবর্তনকারী।", "ref": "সূরা আল-বাকারা ২:১৫৬"}, {"id": 69, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "মানবজাতিকে আল্লাহ কেমন মর্যাদা দিয়েছেন?", "ar": "وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ", "bn": "আর নিশ্চয় আমি আদম সন্তানদের মর্যাদা দান করেছি।", "ref": "সূরা আল-ইসরা ১৭:৭০"}, {"id": 70, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "আল্লাহর কাছে মানুষের প্রকৃত মর্যাদার মাপকাঠি কী?", "ar": "إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ", "bn": "নিশ্চয় আল্লাহর কাছে তোমাদের মধ্যে সবচেয়ে সম্মানিত সে, যে সবচেয়ে বেশি তাকওয়াবান।", "ref": "সূরা আল-হুজুরাত ৪৯:১৩"}, {"id": 71, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "আল্লাহ মানুষকে কতটুকু দায়িত্ব দেন?", "ar": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", "bn": "আল্লাহ কাউকে তার সাধ্যের অতিরিক্ত দায়িত্ব দেন না।", "ref": "সূরা আল-বাকারা ২:২৮৬"}, {"id": 105, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "সৎকাজের আদেশ ও মন্দ কাজের নিষেধের পাশাপাশি আর কী করতে বলা হয়েছে?", "ar": "وَأْمُرْ بِالْمَعْرُوفِ وَانْهَ عَنِ الْمُنكَرِ وَاصْبِرْ عَلَىٰ مَا أَصَابَكَ", "bn": "সৎকাজের নির্দেশ দাও, মন্দ কাজ থেকে নিষেধ করো, এবং তোমার উপর যা আসে তাতে ধৈর্য ধরো।", "ref": "সূরা লুকমান ৩১:১৭"}, {"id": 109, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "হারানো জিনিসের জন্য অতিরিক্ত দুঃখ বা পাওয়া জিনিসের জন্য অতিরিক্ত উল্লাস করা কেন অনুচিত?", "ar": "لِّكَيْلَا تَأْسَوْا عَلَىٰ مَا فَاتَكُمْ وَلَا تَفْرَحُوا بِمَا آتَاكُمْ", "bn": "যাতে তোমরা যা হারিয়েছ তার জন্য দুঃখ না করো এবং যা পেয়েছ তার জন্য গর্বিত না হও।", "ref": "সূরা আল-হাদীদ ৫৭:২৩"}, {"id": 110, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "সৎকাজে একে অপরের সাথে প্রতিযোগিতা করার নির্দেশ কী?", "ar": "فَاسْتَبِقُوا الْخَيْرَاتِ", "bn": "তোমরা সৎকাজে একে অপরের চেয়ে এগিয়ে যাওয়ার চেষ্টা করো।", "ref": "সূরা আল-বাকারা ২:১৪৮"}, {"id": 112, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "অন্যকে সৎকাজের উপদেশ দিয়ে নিজে ভুলে যাওয়া কেমন আচরণ?", "ar": "أَتَأْمُرُونَ النَّاسَ بِالْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ", "bn": "তোমরা কি মানুষকে সৎকাজের নির্দেশ দাও, অথচ নিজেদের ভুলে যাও?", "ref": "সূরা আল-বাকারা ২:৪৪"}, {"id": 115, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "মানুষের স্বভাবে তাড়াহুড়ার প্রবণতা কেমন?", "ar": "وَيَدْعُ الْإِنسَانُ بِالشَّرِّ دُعَاءَهُ بِالْخَيْرِ وَكَانَ الْإِنسَانُ عَجُولًا", "bn": "মানুষ যেমন কল্যাণ চায়, তেমনি অস্থির হয়ে অমঙ্গলও কামনা করে ফেলে; মানুষ বড়ই তাড়াহুড়াপ্রবণ।", "ref": "সূরা আল-ইসরা ১৭:১১"}, {"id": 116, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "ভালো-মন্দ উভয় অবস্থা দিয়ে মানুষকে কেন পরীক্ষা করা হয়?", "ar": "وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ فِتْنَةً", "bn": "আর আমরা তোমাদের মন্দ ও ভালো উভয় অবস্থা দিয়ে পরীক্ষা করি।", "ref": "সূরা আল-আম্বিয়া ২১:৩৫"}, {"id": 118, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "ভালো কাজ করলে তার উপকার আসলে কার হয়?", "ar": "إِنْ أَحْسَنتُمْ أَحْسَنتُمْ لِأَنفُسَكُمْ", "bn": "তোমরা যদি ভালো করো, তবে নিজেদেরই ভালো করবে।", "ref": "সূরা আল-ইসরা ১৭:৭"}];
+    const VERSES = [{"id": 1, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "হাঁটার সময় আর কথা বলার সময় কেমন আচরণ শোভা পায়?", "ar": "وَاقْصِدْ فِي مَشْيِكَ وَاغْضُضْ مِن صَوْتِكَ ۚ إِنَّ أَنكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ", "bn": "তুমি তোমার চলনে মধ্যমপন্থা অবলম্বন করো এবং তোমার কণ্ঠস্বর নিচু রাখো; নিশ্চয় সবচেয়ে কর্কশ স্বর গাধার স্বর।", "ref": "সূরা লুকমান ৩১:১৯"}, {"id": 2, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অন্যের ঘরে প্রবেশের আগে কী করা উচিত?", "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَدْخُلُوا بُيُوتًا غَيْرَ بُيُوتِكُمْ حَتَّىٰ تَسْتَأْنِسُوا وَتُسَلِّمُوا عَلَىٰ أَهْلِهَا", "bn": "হে মুমিনগণ, তোমরা নিজের ঘর ব্যতীত অন্যের ঘরে প্রবেশ করো না, যতক্ষণ না অনুমতি নাও ও গৃহবাসীদের সালাম দাও।", "ref": "সূরা আন-নূর ২৪:২৭"}, {"id": 4, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "কাউকে সালাম দিলে উত্তরে কী করা উচিত?", "ar": "وَإِذَا حُيِّيتُم بِتَحِيَّةٍ فَحَيُّوا بِأَحْسَنَ مِنْهَا", "bn": "যখন তোমাদের কেউ সালাম দেয়, তখন তার চেয়ে উত্তম ভাষায় উত্তর দাও।", "ref": "সূরা আন-নিসা ৪:৮৬"}, {"id": 8, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অহংকার করে চলাফেরা করা কেন নিষেধ?", "ar": "وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا", "bn": "আর পৃথিবীতে দম্ভভরে চলো না।", "ref": "সূরা আল-ইসরা ১৭:৩৭"}, {"id": 19, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "মুমিনদের চলাফেরায় কেমন নম্রতা থাকা উচিত?", "ar": "وَعِبَادُ الرَّحْمَنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا", "bn": "দয়াময়ের বান্দারা পৃথিবীতে নম্রভাবে চলাফেরা করে।", "ref": "সূরা আল-ফুরকান ২৫:৬৩"}, {"id": 20, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "মূর্খরা কটু কথা বললে একজন মুমিনের উত্তর কেমন হওয়া উচিত?", "ar": "وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا", "bn": "আর মূর্খরা যখন তাদের সাথে অসদাচরণ করে, তখন তারা শান্তির কথা বলে সরে যায়।", "ref": "সূরা আল-ফুরকান ২৫:৬৩"}, {"id": 29, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "মানুষের সাথে কথা বলার সময় কেমন ভাষা ব্যবহার করা উচিত?", "ar": "وَقُولُوا لِلنَّاسِ حُسْنًا", "bn": "আর মানুষের সাথে সুন্দরভাবে কথা বলো।", "ref": "সূরা আল-বাকারা ২:৮৩"}, {"id": 30, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অনর্থক কথাবার্তা থেকে একজন মুমিনের স্বভাব কেমন?", "ar": "وَالَّذِينَ هُمْ عَنِ اللَّغْوِ مُعْرِضُونَ", "bn": "আর যারা অনর্থক কথাবার্তা থেকে বিমুখ থাকে।", "ref": "সূরা আল-মু'মিনুন ২৩:৩"}, {"id": 48, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "কথা বলার সময় কেমন স্পষ্ট ও সঠিক ভাষা ব্যবহার করতে হবে?", "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا سَدِيدًا", "bn": "হে মুমিনগণ, আল্লাহকে ভয় করো এবং সঠিক-স্পষ্ট কথা বলো।", "ref": "সূরা আল-আহযাব ৩৩:৭০"}, {"id": 52, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "সবচেয়ে কঠোর মানুষের সাথেও কেমন ভাষায় কথা বলতে হবে?", "ar": "فَقُولَا لَهُ قَوْلًا لَّيِّنًا لَّعَلَّهُ يَتَذَكَّرُ أَوْ يَخْشَىٰ", "bn": "তোমরা দুজনে তার সাথে নরম ভাষায় কথা বলো, হয়তো সে চিন্তা করবে অথবা ভয় পাবে।", "ref": "সূরা ত্বা-হা ২০:৪৪"}, {"id": 55, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অহংকারবশত মানুষ থেকে মুখ ফিরিয়ে নেওয়া কেমন আচরণ?", "ar": "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ", "bn": "আর অহংকারে মানুষের থেকে তোমার মুখ ফিরিয়ে রেখো না।", "ref": "সূরা লুকমান ৩১:১৮"}, {"id": 72, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "কথা বলার সময় সবসময় কেমন ভাষা বেছে নেওয়া উচিত?", "ar": "وَقُل لِّعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ", "bn": "আমার বান্দাদের বলো, তারা যেন সবচেয়ে উত্তম কথাটি বলে।", "ref": "সূরা আল-ইসরা ১৭:৫৩"}, {"id": 106, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "কঠোর ও রূঢ় স্বভাব মানুষকে দূরে সরিয়ে দেয় কেন?", "ar": "وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ", "bn": "আর যদি তুমি কঠোর ও কঠিন হৃদয়ের হতে, তবে তারা তোমার আশপাশ থেকে সরে যেত।", "ref": "সূরা আলে-ইমরান ৩:১৫৯"}, {"id": 108, "catId": 1, "catName": "১. কথা বলা, আচরণ ও শিষ্টাচার", "q": "অহংকারী ও গর্বিতদের আল্লাহ কেন পছন্দ করেন না?", "ar": "إِنَّ اللَّهَ لَا يُحِبُّ مَن كَانَ مُخْتَالًا فَخُورًا", "bn": "নিশ্চয় আল্লাহ অহংকারী ও গর্বিতদের পছন্দ করেন না।", "ref": "সূরা আন-নিসা ৪:৩৬"}, {"id": 15, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতার সাথে কথা বলার সময় কেমন আচরণ করতে হবে?", "ar": "فَلَا تَقُل لَّهُمَاۤ أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا", "bn": "তাদের উহ্ শব্দটিও বলো না, ধমক দিয়ো না, বরং তাদের সাথে সম্মানজনক কথা বলো।", "ref": "সূরা আল-ইসরা ১৭:২৩"}, {"id": 36, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতা, আত্মীয়, এতিম, অভাবী ও প্রতিবেশীর প্রতি কেমন আচরণ করতে হবে?", "ar": "وَبِالْوَالِدَيْنِ إِحْسَانًا وَبِذِي الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينِ وَالْجَارِ ذِي الْقُرْبَىٰ", "bn": "পিতামাতার সাথে সদ্ব্যবহার করো, আত্মীয়, এতিম, অভাবী এবং নিকট প্রতিবেশীর সাথেও।", "ref": "সূরা আন-নিসা ৪:৩৬"}, {"id": 47, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "স্বামী-স্ত্রীর মধ্যে কেমন সদ্ব্যবহার থাকা উচিত?", "ar": "وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ", "bn": "আর তোমরা তাদের সাথে সদ্ভাবে জীবনযাপন করো।", "ref": "সূরা আন-নিসা ৪:১৯"}, {"id": 50, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "আত্মীয়তার বন্ধন ছিন্ন করার পরিণতি কী?", "ar": "فَهَلْ عَسَيْتُمْ إِن تَوَلَّيْتُمْ أَن تُفْسِدُوا فِي الْأَرْضِ وَتُقَطِّعُوا أَرْحَامَكُمْ", "bn": "তোমরা কি মুখ ফিরিয়ে নিলে পৃথিবীতে বিপর্যয় ঘটাবে এবং আত্মীয়তার বন্ধন ছিন্ন করবে?", "ref": "সূরা মুহাম্মাদ ৪৭:২২"}, {"id": 61, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতা অবিশ্বাসী হলেও তাদের সাথে কেমন ব্যবহার করতে হবে?", "ar": "وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا", "bn": "আর পৃথিবীতে তাদের সাথে সদ্ভাবে সঙ্গ দাও।", "ref": "সূরা লুকমান ৩১:১৫"}, {"id": 66, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "বিয়েতে নারীদের মোহর কীভাবে দিতে হবে?", "ar": "وَآتُوا النِّسَاءَ صَدُقَاتِهِنَّ نِحْلَةً", "bn": "আর নারীদের তাদের মোহর সন্তুষ্টচিত্তে প্রদান করো।", "ref": "সূরা আন-নিসা ৪:৪"}, {"id": 83, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "দারিদ্র্যের ভয়ে সন্তান হত্যা করা কেন নিষেধ?", "ar": "وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ ۖ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ", "bn": "দারিদ্র্যের ভয়ে তোমাদের সন্তানদের হত্যা করো না; আমিই তাদের ও তোমাদের জীবিকা দিই।", "ref": "সূরা আল-ইসরা ১৭:৩১"}, {"id": 89, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতার প্রতি নম্রতা প্রকাশের ভাষা কেমন হওয়া উচিত?", "ar": "وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ", "bn": "আর দয়াপরবশ হয়ে তাদের সামনে নম্রতার ডানা নামিয়ে দাও।", "ref": "সূরা আল-ইসরা ১৭:২৪"}, {"id": 90, "catId": 2, "catName": "২. পরিবার, পিতামাতা ও আত্মীয়তার সম্পর্ক", "q": "পিতামাতার জন্য কোন দোয়া করার শিক্ষা দেওয়া হয়েছে?", "ar": "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", "bn": "হে আমার প্রভু, তাদের প্রতি দয়া করো, যেমন তারা আমাকে ছোটবেলায় লালন-পালন করেছে।", "ref": "সূরা আল-ইসরা ১৭:২৪"}, {"id": 7, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "রাগ এলে একজন মুমিনের কী করা উচিত?", "ar": "وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ", "bn": "যারা রাগ সংবরণ করে এবং মানুষকে ক্ষমা করে দেয়।", "ref": "সূরা আলে-ইমরান ৩:১৩৪"}, {"id": 9, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "কারো পেছনে কুৎসা করা কেমন অপরাধ?", "ar": "وَلَا يَغْتَب بَّعْضُكُم بَعْضًا", "bn": "তোমাদের কেউ যেন অন্যের গীবত না করে।", "ref": "সূরা আল-হুজুরাত ৪৯:১২"}, {"id": 10, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "অকারণ সন্দেহ করা থেকে কেন বিরত থাকতে হবে?", "ar": "اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ", "bn": "তোমরা অধিকাংশ ধারণা-সন্দেহ থেকে দূরে থাকো।", "ref": "সূরা আল-হুজুরাত ৪৯:১২"}, {"id": 11, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "অন্যকে নিয়ে ঠাট্টা-বিদ্রুপ করা কেন অনুচিত?", "ar": "لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ", "bn": "কোনো সম্প্রদায় যেন অন্য সম্প্রদায়কে নিয়ে উপহাস না করে।", "ref": "সূরা আল-হুজুরাত ৪৯:১১"}, {"id": 22, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "দুই ভাইয়ের মাঝে বিবাদ হলে কী করণীয়?", "ar": "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ", "bn": "মুমিনরা পরস্পর ভাই ভাই, কাজেই তোমাদের দুই ভাইয়ের মধ্যে মীমাংসা করে দাও।", "ref": "সূরা আল-হুজুরাত ৪৯:১০"}, {"id": 28, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "কেউ খারাপ ব্যবহার করলে ক্ষমা করার প্রতিদান কী?", "ar": "فَمَنْ عَفَا وَأَصْلَحَ فَأَجْرُهُ عَلَى اللَّهِ", "bn": "যে ক্ষমা করে ও মীমাংসা করে নেয়, তার প্রতিদান আল্লাহর কাছে রয়েছে।", "ref": "সূরা আশ-শুরা ৪২:৪০"}, {"id": 41, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "একে অপরকে তাকওয়া ও সৎকাজে সহযোগিতা করার নির্দেশ কী বলে?", "ar": "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ", "bn": "তোমরা সৎকর্ম ও তাকওয়ায় একে অপরকে সাহায্য করো, পাপ ও সীমালঙ্ঘনে সাহায্য করো না।", "ref": "সূরা আল-মায়িদা ৫:২"}, {"id": 44, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "কারো দোষ অনুসন্ধান করা থেকে কেন বিরত থাকতে হবে?", "ar": "وَلَا تَجَسَّسُوا", "bn": "আর তোমরা একে অপরের গোপন বিষয় খুঁজে বেড়িয়ো না।", "ref": "সূরা আল-হুজুরাত ৪৯:১২"}, {"id": 45, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "একে অপরকে কটু নামে ডাকা কেমন নিষিদ্ধ কাজ?", "ar": "وَلَا تَنَابَزُوا بِالْأَلْقَابِ", "bn": "আর একে অপরকে মন্দ উপনামে ডেকো না।", "ref": "সূরা আল-হুজুরাত ৪৯:১১"}, {"id": 53, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "অন্যের ধর্মবিশ্বাস নিয়ে গালমন্দ করা কেন নিষেধ?", "ar": "وَلَا تَسُبُّوا الَّذِينَ يَدْعُونَ مِن دُونِ اللَّهِ", "bn": "আর তোমরা তাদের গালমন্দ করো না, যাদের তারা আল্লাহ ছাড়া ডাকে।", "ref": "সূরা আল-আনআম ৬:১০৮"}, {"id": 73, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "মানুষের মধ্যে মীমাংসা করার পথে শপথকে অজুহাত বানানো কেন নিষেধ?", "ar": "وَلَا تَجْعَلُوا اللَّهَ عُرْضَةً لِّأَيْمَانِكُمْ أَن تَبَرُّوا وَتَتَّقُوا وَتُصْلِحُوا بَيْنَ النَّاسِ", "bn": "আল্লাহর নামকে এমন শপথের অজুহাত বানিয়ো না যা সৎকর্ম, তাকওয়া ও মানুষের মধ্যে মীমাংসায় বাধা দেয়।", "ref": "সূরা আল-বাকারা ২:২২৪"}, {"id": 74, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "কোনো সংবাদ শোনার পর কী করণীয়?", "ar": "إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا", "bn": "যদি কোনো সত্যত্যাগী ব্যক্তি তোমাদের কাছে কোনো সংবাদ নিয়ে আসে, তবে তা যাচাই করে নাও।", "ref": "সূরা আল-হুজুরাত ৪৯:৬"}, {"id": 80, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "শত্রুর সাথে কেমন আচরণ করলে সে বন্ধুতে পরিণত হতে পারে?", "ar": "ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ", "bn": "তুমি উত্তম আচরণ দিয়ে প্রতিহত করো; তখন দেখবে যার সাথে তোমার শত্রুতা ছিল, সে যেন ঘনিষ্ঠ বন্ধু হয়ে গেছে।", "ref": "সূরা ফুসসিলাত ৪১:৩৪"}, {"id": 87, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "দুই পক্ষের বিবাদে মীমাংসা করার নির্দেশ কী?", "ar": "وَإِن طَائِفَتَانِ مِنَ الْمُؤْمِنِينَ اقْتَتَلُوا فَأَصْلِحُوا بَيْنَهُمَا", "bn": "আর যদি মুমিনদের দুটি দল পরস্পর বিবাদে লিপ্ত হয়, তবে তাদের মধ্যে মীমাংসা করিয়ে দাও।", "ref": "সূরা আল-হুজুরাত ৪৯:৯"}, {"id": 88, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "গোপন আলোচনার মধ্যে কোনগুলো কল্যাণকর?", "ar": "لَّا خَيْرَ فِي كَثِيرٍ مِّن نَّجْوَاهُمْ إِلَّا مَنْ أَمَرَ بِصَدَقَةٍ أَوْ مَعْرُوفٍ أَوْ إِصْلَاحٍ بَيْنَ النَّاسِ", "bn": "তাদের অধিকাংশ গোপন আলোচনায় কল্যাণ নেই, তবে যে দান, সৎকাজ বা মানুষের মধ্যে মীমাংসার কথা বলে, তার কথা ব্যতীত।", "ref": "সূরা আন-নিসা ৪:১১৪"}, {"id": 100, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "আল্লাহর প্রতি অবিশ্বাসী হলেও শত্রুভাবাপন্ন নয় এমন জনের সাথে সদাচরণ ছেড়ে না দেওয়ার শিক্ষা কী?", "ar": "لَا يَنْهَاكُمُ اللَّهُ عَنِ الَّذِينَ لَمْ يُقَاتِلُوكُمْ فِي الدِّينِ أَن تَبَرُّوهُمْ وَتُقْسِطُوا إِلَيْهِمْ", "bn": "যারা ধর্মের ব্যাপারে তোমাদের সাথে যুদ্ধ করেনি, আল্লাহ তাদের সাথে সদ্ব্যবহার ও ন্যায়বিচার করতে নিষেধ করেন না।", "ref": "সূরা আল-মুমতাহিনা ৬০:৮"}, {"id": 107, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "সিদ্ধান্ত নেওয়ার ক্ষেত্রে অন্যদের সাথে পরামর্শ করার নির্দেশ কী?", "ar": "وَشَاوِرْهُمْ فِي الْأَمْرِ", "bn": "আর কাজের ব্যাপারে তাদের সাথে পরামর্শ করো।", "ref": "সূরা আলে-ইমরান ৩:১৫৯"}, {"id": 113, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "একে অপরকে দোষারোপ বা খুঁত খোঁজা কেন নিষেধ?", "ar": "وَلَا تَلْمِزُوا أَنفُسَكُمْ", "bn": "আর তোমরা একে অপরের দোষ ধরো না।", "ref": "সূরা আল-হুজুরাত ৪৯:১১"}, {"id": 117, "catId": 3, "catName": "৩. সামাজিক সম্পর্ক, ক্ষমা, মীমাংসা ও গীবত বর্জন", "q": "অন্যের ব্যাপারে প্রকাশ্যে মন্দ কথা বলা আল্লাহ কেন পছন্দ করেন না?", "ar": "لَّا يُحِبُّ اللَّهُ الْجَهْرَ بِالسُّوءِ مِنَ الْقَوْلِ إِلَّا مَن ظُلِمَ", "bn": "আল্লাহ প্রকাশ্যে মন্দ কথা বলা পছন্দ করেন না, তবে যে অত্যাচারিত হয়েছে, তার কথা ভিন্ন।", "ref": "সূরা আন-নিসা ৪:১৪৮"}, {"id": 12, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "সত্যবাদীদের সঙ্গে থাকার নির্দেশ কী বলে?", "ar": "كُونُوا مَعَ الصَّادِقِينَ", "bn": "তোমরা সত্যবাদীদের সাথে থাকো।", "ref": "সূরা আত-তাওবা ৯:১১৯"}, {"id": 13, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "আমানত ও প্রতিশ্রুতি রক্ষা করা কেমন বৈশিষ্ট্য?", "ar": "وَالَّذِينَ هُمْ لِأَمَانَاتِهِمْ وَعَهْدِهِمْ رَاعُونَ", "bn": "আর যারা নিজেদের আমানত ও প্রতিশ্রুতি যত্নসহকারে রক্ষা করে।", "ref": "সূরা আল-মু'মিনুন ২৩:৮"}, {"id": 14, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "মাপে ও ওজনে কেমন ন্যায়পরায়ণতা রাখতে হবে?", "ar": "وَأَوْفُوا الْكَيْلَ إِذَا كِلْتُمْ وَزِنُوا بِالْقِسْطَاسِ الْمُسْتَقِيمِ", "bn": "যখন মাপো, পূর্ণ মাপে মাপো এবং সঠিক দাঁড়িপাল্লায় ওজন করো।", "ref": "সূরা আল-ইসরা ১৭:৩৫"}, {"id": 21, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "আমানত কাদের কাছে ফিরিয়ে দিতে হবে?", "ar": "إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا", "bn": "নিশ্চয় আল্লাহ তোমাদের নির্দেশ দিচ্ছেন, আমানত তার হকদারদের কাছে ফিরিয়ে দিতে।", "ref": "সূরা আন-নিসা ৪:৫৮"}, {"id": 23, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "মিথ্যা সাক্ষ্য থেকে দূরে থাকা কেন জরুরি?", "ar": "وَالَّذِينَ لَا يَشْهَدُونَ الزُّورَ", "bn": "আর যারা মিথ্যা সাক্ষ্যে উপস্থিত থাকে না।", "ref": "সূরা আল-ফুরকান ২৫:৭২"}, {"id": 32, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "প্রতিশ্রুতি দিলে তা রক্ষা করা কেন গুরুত্বপূর্ণ?", "ar": "وَأَوْفُوا بِالْعَهْدِ ۖ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا", "bn": "আর প্রতিশ্রুতি পূর্ণ করো, নিশ্চয় প্রতিশ্রুতি সম্পর্কে জিজ্ঞাসা করা হবে।", "ref": "সূরা আল-ইসরা ১৭:৩৪"}, {"id": 33, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "না জেনে কোনো বিষয়ে মন্তব্য করা কেন অনুচিত?", "ar": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ", "bn": "যে বিষয়ে তোমার জ্ঞান নেই, তার পিছনে ছুটো না।", "ref": "সূরা আল-ইসরা ১৭:৩৬"}, {"id": 34, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "নিজের বিরুদ্ধে গেলেও ন্যায়বিচার করা কেন জরুরি?", "ar": "كُونُوا قَوَّامِينَ بِالْقِسْطِ شُهَدَاءَ لِلَّهِ وَلَوْ عَلَىٰ أَنفُسِكُمْ", "bn": "তোমরা ন্যায়ের উপর দৃঢ়প্রতিষ্ঠ থাকো, আল্লাহর জন্য সাক্ষ্যদাতা হও, যদিও তা নিজেদের বিরুদ্ধে যায়।", "ref": "সূরা আন-নিসা ৪:১৩৫"}, {"id": 42, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "ওজনে কম দেওয়া বা প্রতারণা করা কেমন গুরুতর অপরাধ?", "ar": "وَيْلٌ لِّلْمُطَفِّفِينَ", "bn": "দুর্ভোগ তাদের জন্য, যারা মাপে কম দেয়।", "ref": "সূরা আল-মুতাফফিফীন ৮৩:১"}, {"id": 51, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "যেকোনো কাজ সঠিক পথে ও পদ্ধতিতে করার শিক্ষা কী?", "ar": "وَلَيْسَ الْبِرُّ بِأَن تَأْتُوا الْبُيُوتَ مِن ظُهُورِهَا", "bn": "সৎকর্ম এই নয় যে, তোমরা ঘরে পেছনের দিক দিয়ে প্রবেশ করবে; বরং যে তাকওয়া অবলম্বন করে, সেই প্রকৃত সৎকর্মশীল।", "ref": "সূরা আল-বাকারা ২:১৮৯"}, {"id": 54, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "ব্যবসায়ে মাপে পূর্ণতা রাখা কেন জরুরি?", "ar": "أَوْفُوا الْكَيْلَ وَلَا تَكُونُوا مِنَ الْمُخْسِرِينَ", "bn": "তোমরা মাপ পূর্ণ করো, আর ক্ষতিগ্রস্তকারীদের অন্তর্ভুক্ত হোয়ো না।", "ref": "সূরা আশ-শুআরা ২৬:১৮১"}, {"id": 59, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "কথা বললে কেমন ন্যায়পরায়ণতা বজায় রাখতে হবে, এমনকি আত্মীয়ের বিরুদ্ধে হলেও?", "ar": "وَإِذَا قُلْتُمْ فَاعْدِلُوا وَلَوْ كَانَ ذَا قُرْبَىٰ", "bn": "আর যখন তোমরা কথা বলবে, ন্যায়সঙ্গতভাবে বলবে, এমনকি তা যদি আত্মীয়ের বিরুদ্ধেও হয়।", "ref": "সূরা আল-আনআম ৬:১৫২"}, {"id": 62, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "প্রতিশ্রুতি ও শপথ দৃঢ় করার পর তা ভঙ্গ করা কেন নিষেধ?", "ar": "وَأَوْفُوا بِعَهْدِ اللَّهِ إِذَا عَاهَدتُّمْ وَلَا تَنقُضُوا الْأَيْمَانَ بَعْدَ تَوْكِيدِهَا", "bn": "আল্লাহর সাথে প্রতিশ্রুতি করলে তা পূর্ণ করো, আর দৃঢ় করার পর শপথ ভঙ্গ করো না।", "ref": "সূরা আন-নাহল ১৬:৯১"}, {"id": 75, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "আল্লাহ কী কী নির্দেশ দেন এবং কী কী নিষেধ করেন?", "ar": "إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ وَإِيتَاءِ ذِي الْقُرْبَىٰ وَيَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ وَالْبَغْيِ", "bn": "নিশ্চয় আল্লাহ ন্যায়বিচার, সদাচরণ ও আত্মীয়-স্বজনকে দানের নির্দেশ দেন এবং অশ্লীলতা, মন্দ কাজ ও সীমালঙ্ঘন থেকে নিষেধ করেন।", "ref": "সূরা আন-নাহল ১৬:৯০"}, {"id": 104, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "সাক্ষ্য গোপন করা কেন গুরুতর পাপ?", "ar": "وَلَا تَكْتُمُوا الشَّهَادَةَ ۚ وَمَن يَكْتُمْهَا فَإِنَّهُ آثِمٌ قَلْبُهُ", "bn": "সাক্ষ্য গোপন করো না, যে তা গোপন করে তার হৃদয় পাপী।", "ref": "সূরা আল-বাকারা ২:২৮৩"}, {"id": 111, "catId": 4, "catName": "৪. সত্যবাদিতা, আমানত, প্রতিশ্রুতি ও ন্যায়বিচার", "q": "কোনো জাতির প্রতি শত্রুতা থাকলেও ন্যায়বিচার থেকে সরে আসা কেন নিষেধ?", "ar": "وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا ۚ اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ", "bn": "কোনো জাতির প্রতি শত্রুতা যেন তোমাদের ন্যায়বিচার থেকে বিরত না রাখে; ন্যায়বিচার করো, এটিই তাকওয়ার নিকটতম পথ।", "ref": "সূরা আল-মায়িদা ৫:৮"}, {"id": 5, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "খাওয়া-দাওয়ায় কতটুকু সীমা রাখা উচিত?", "ar": "وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا", "bn": "খাও এবং পান করো, কিন্তু অপচয় করো না।", "ref": "সূরা আল-আ'রাফ ৭:৩১"}, {"id": 6, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "ধনসম্পদ অপচয় করা কেমন কাজ?", "ar": "وَلَا تُبَذِّرْ تَبْذِيرًا", "bn": "আর তুমি অপব্যয় করো না।", "ref": "সূরা আল-ইসরা ১৭:২৬"}, {"id": 16, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "অভাবীকে দান করার পর কী বলা বা করা থেকে বিরত থাকতে হবে?", "ar": "لَا تُبْطِلُوا صَدَقَاتِكُم بِالْمَنِّ وَالْأَذَىٰ", "bn": "তোমরা দান করার পর খোঁটা দিয়ে ও কষ্ট দিয়ে তোমাদের দানকে নষ্ট করো না।", "ref": "সূরা আল-বাকারা ২:২৬৪"}, {"id": 24, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "সচ্ছলতা ও অসচ্ছলতা—উভয় অবস্থাতেই কেমন স্বভাব রাখা উচিত?", "ar": "الَّذِينَ يُنفِقُونَ فِي السَّرَّاءِ وَالضَّرَّاءِ", "bn": "যারা স্বচ্ছলতায় ও কষ্টের সময়েও দান করে।", "ref": "সূরা আলে-ইমরান ৩:১৩৪"}, {"id": 31, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "খরচের ক্ষেত্রে কেমন ভারসাম্য রাখা উচিত?", "ar": "وَلَا تَجْعَلْ يَدَكَ مَغْلُولَةً إِلَىٰ عُنُقِكَ وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ", "bn": "তোমার হাতকে একেবারে কৃপণের মতো বেঁধে রেখো না, আবার একেবারে উজাড় করেও দিয়ো না।", "ref": "সূরা আল-ইসরা ১৭:২৯"}, {"id": 35, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "এতিমের সম্পদ অন্যায়ভাবে ভোগ করা কেমন পরিণতি ডেকে আনে?", "ar": "إِنَّ الَّذِينَ يَأْكُلُونَ أَمْوَالَ الْيَتَامَىٰ ظُلْمًا", "bn": "যারা অন্যায়ভাবে এতিমদের সম্পদ গ্রাস করে।", "ref": "সূরা আন-নিসা ৪:১০"}, {"id": 37, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "খরচের ক্ষেত্রে অপচয় ও কৃপণতার মাঝামাঝি অবস্থান কেমন হওয়া উচিত?", "ar": "وَالَّذِينَ إِذَا أَنفَقُوا لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا", "bn": "আর যারা ব্যয় করার সময় অপব্যয়ও করে না, কৃপণতাও করে না, বরং উভয়ের মাঝামাঝি একটি সংযত পথ অবলম্বন করে।", "ref": "সূরা আল-ফুরকান ২৫:৬৭"}, {"id": 40, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "জাকাত আদায় করা বিশ্বাসীদের কেমন বৈশিষ্ট্য?", "ar": "وَالَّذِينَ هُمْ لِلزَّكَاةِ فَاعِلُونَ", "bn": "আর যারা জাকাত আদায়ে সচেষ্ট থাকে।", "ref": "সূরা আল-মু'মিনুন ২৩:৪"}, {"id": 49, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "ভালোবাসা সত্ত্বেও অভাবীকে খাওয়ানো কেমন গুণ?", "ar": "وَيُطْعِمُونَ الطَّعَامَ عَلَىٰ حُبِّهِ مِسْكِينًا وَيَتِيمًا وَأَسِيرًا", "bn": "আর তারা খাদ্যের প্রতি ভালোবাসা সত্ত্বেও অভাবী, এতিম ও বন্দিকে আহার করায়।", "ref": "সূরা আল-ইনসান ৭৬:৮"}, {"id": 60, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "নিজের অভাব থাকা সত্ত্বেও অন্যকে প্রাধান্য দেওয়া কেমন মহৎ গুণ?", "ar": "وَيُؤْثِرُونَ عَلَىٰ أَنفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ", "bn": "আর তারা নিজেদের প্রয়োজন থাকা সত্ত্বেও অন্যকে নিজেদের চেয়ে প্রাধান্য দেয়।", "ref": "সূরা আল-হাশর ৫৯:৯"}, {"id": 63, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "এতিমের সাথে কেমন আচরণ করা উচিত নয়?", "ar": "فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ", "bn": "সুতরাং এতিমের প্রতি কঠোরতা করো না।", "ref": "সূরা আদ-দুহা ৯৩:৯"}, {"id": 64, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "সাহায্যপ্রার্থীকে ফিরিয়ে দেওয়ার সময় কেমন আচরণ এড়িয়ে চলতে হবে?", "ar": "وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ", "bn": "আর যে সাহায্য চায়, তাকে ধমক দিয়ো না।", "ref": "সূরা আদ-দুহা ৯৩:১০"}, {"id": 65, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "সম্পদ জমা করে রেখে আল্লাহর পথে ব্যয় না করার পরিণতি কী?", "ar": "وَالَّذِينَ يَكْنِزُونَ الذَّهَبَ وَالْفِضَّةَ وَلَا يُنفِقُونَهَا فِي سَبِيلِ اللَّهِ فَبَشِّرْهُم بِعَذَابٍ أَلِيمٍ", "bn": "আর যারা সোনা-রুপা জমা করে রাখে এবং আল্লাহর পথে ব্যয় করে না, তাদের যন্ত্রণাদায়ক শাস্তির সুসংবাদ দাও।", "ref": "সূরা আত-তাওবা ৯:৩৪"}, {"id": 77, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "গোপনে অভাবীকে দান করার মধ্যে কী উত্তমতা আছে?", "ar": "وَإِن تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَّكُمْ", "bn": "আর যদি তোমরা তা গোপনে দান করো, তা তোমাদের জন্য আরও উত্তম।", "ref": "সূরা আল-বাকারা ২:২৭১"}, {"id": 78, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "কষ্ট দিয়ে দান করার চেয়ে কোনটি উত্তম?", "ar": "قَوْلٌ مَّعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِّن صَدَقَةٍ يَتْبَعُهَا أَذًى", "bn": "সদয় কথা ও ক্ষমা, কষ্টদায়ক দানের চেয়ে উত্তম।", "ref": "সূরা আল-বাকারা ২:২৬৩"}, {"id": 81, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "অন্যকে যা দেওয়া হয়েছে তা পাওয়ার আকাঙ্ক্ষা করা কেন অনুচিত?", "ar": "وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ", "bn": "আল্লাহ তোমাদের একে অপরের উপর যে মর্যাদা দিয়েছেন, তার জন্য লালসা করো না।", "ref": "সূরা আন-নিসা ৪:৩২"}, {"id": 91, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "সামর্থ্য না থাকলে অভাবীকে কীভাবে ফিরিয়ে দিতে হবে?", "ar": "فَقُل لَّهُمْ قَوْلًا مَّيْسُورًا", "bn": "তবে তাদের সাথে নম্র ও আশাব্যঞ্জক কথা বলো।", "ref": "সূরা আল-ইসরা ১৭:২৮"}, {"id": 93, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "পারস্পরিক সম্মতি ছাড়া অন্যের সম্পদ ভোগ করা কেন নিষেধ?", "ar": "لَا تَأْكُلُوا أَمْوَالَكُم بَيْنَكُم بِالْبَاطِلِ إِلَّا أَن تَكُونَ تِجَارَةً عَن تَرَاضٍ مِّنكُمْ", "bn": "তোমরা একে অপরের সম্পদ অন্যায়ভাবে ভোগ করো না, তবে পারস্পরিক সম্মতিতে ব্যবসা হলে ভিন্ন কথা।", "ref": "সূরা আন-নিসা ৪:২৯"}, {"id": 94, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "আত্মীয়, অভাবী ও মুসাফিরের হক কীভাবে আদায় করতে হবে?", "ar": "وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ وَالْمِسْكِينَ وَابْنَ السَّبِيلِ", "bn": "আত্মীয়কে তার হক দাও, এবং অভাবী ও মুসাফিরকেও।", "ref": "সূরা আল-ইসরা ১৭:২৬"}, {"id": 95, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "এতিমকে তাড়িয়ে দেওয়া ও অভাবীকে খাওয়ানোয় উৎসাহিত না করা কেমন স্বভাবের লক্ষণ?", "ar": "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ", "bn": "সেই তো সে ব্যক্তি, যে এতিমকে রূঢ়ভাবে তাড়িয়ে দেয় এবং অভাবীকে খাওয়াতে উৎসাহিত করে না।", "ref": "সূরা আল-মাউন ১০৭:২-৩"}, {"id": 96, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "ছোটখাটো সাহায্য থেকেও বিরত থাকা কেমন নিন্দনীয় স্বভাব?", "ar": "وَيَمْنَعُونَ الْمَاعُونَ", "bn": "আর তারা সাধারণ ছোটখাটো সাহায্য দিতেও বাধা দেয়।", "ref": "সূরা আল-মাউন ১০৭:৭"}, {"id": 99, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "মুক্তিপ্রার্থী দাস-দাসীর সাথে কেমন সহযোগিতা করতে হবে?", "ar": "وَآتُوهُم مِّن مَّالِ اللَّهِ الَّذِي آتَاكُمْ", "bn": "আল্লাহ তোমাদের যে সম্পদ দিয়েছেন, তা থেকে তাদের কিছু দাও।", "ref": "সূরা আন-নূর ২৪:৩৩"}, {"id": 103, "catId": 5, "catName": "৫. অর্থনীতি, দান-সদকা, অপচয় রোধ ও অসহায়দের হক", "q": "ঋণ লেনদেনের সময় কী করে রাখা উচিত?", "ar": "إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰ أَجَلٍ مُّسَمًّى فَاكْتُبُوهُ", "bn": "যখন তোমরা নির্দিষ্ট মেয়াদে ঋণের লেনদেন করো, তখন তা লিখে রাখো।", "ref": "সূরা আল-বাকারা ২:২৮২"}, {"id": 25, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "কৃতজ্ঞতা প্রকাশ করলে কী প্রতিশ্রুতি দেওয়া হয়েছে?", "ar": "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", "bn": "যদি তোমরা কৃতজ্ঞতা প্রকাশ করো, তবে আমি নিশ্চয়ই তোমাদের বাড়িয়ে দেব।", "ref": "সূরা ইবরাহীম ১৪:৭"}, {"id": 26, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আল্লাহর ওপর ভরসা করলে কী হয়?", "ar": "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", "bn": "আর যে আল্লাহর ওপর ভরসা করে, তার জন্য তিনিই যথেষ্ট।", "ref": "সূরা আত-তালাক ৬৫:৩"}, {"id": 27, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আন্তরিক তওবা কাকে বলে?", "ar": "تُوبُوا إِلَى اللَّهِ تَوْبَةً نَّصُوحًا", "bn": "তোমরা আল্লাহর কাছে একনিষ্ঠ তওবা করো।", "ref": "সূরা আত-তাহরীম ৬৬:৮"}, {"id": 39, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নামাজে বিনয়ী থাকার গুরুত্ব কী?", "ar": "الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ", "bn": "যারা নিজেদের নামাজে বিনীত ও একাগ্র থাকে।", "ref": "সূরা আল-মু'মিনুন ২৩:২"}, {"id": 43, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নিজের ভুল স্বীকার করে ক্ষমা চাওয়ার দৃষ্টান্ত কী?", "ar": "رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ", "bn": "হে আমাদের প্রভু, আমরা নিজেদের প্রতি অন্যায় করেছি; যদি তুমি আমাদের ক্ষমা না করো ও দয়া না করো, তবে আমরা নিশ্চয়ই ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হব।", "ref": "সূরা আল-আ'রাফ ৭:২৩"}, {"id": 56, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "সকাল-সন্ধ্যা আল্লাহকে স্মরণকারীদের সঙ্গ কেন গুরুত্বপূর্ণ?", "ar": "وَاصْبِرْ نَفْسَكَ مَعَ الَّذِينَ يَدْعُونَ رَبَّهُم بِالْغَدَاةِ وَالْعَشِيِّ", "bn": "তুমি নিজেকে তাদের সঙ্গে ধরে রাখো, যারা সকাল-সন্ধ্যা তাদের প্রভুকে ডাকে।", "ref": "সূরা আল-কাহফ ১৮:২৮"}, {"id": 57, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "জীবিকা নিয়ে দুশ্চিন্তার বদলে কোন বিশ্বাস রাখা উচিত?", "ar": "وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا", "bn": "পৃথিবীতে এমন কোনো প্রাণী নেই, যার জীবিকার দায়িত্ব আল্লাহর উপর নয়।", "ref": "সূরা হুদ ১১:৬"}, {"id": 58, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নিজের ভুলের কারণে হতাশ হওয়া কেন অনুচিত?", "ar": "لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ", "bn": "তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না।", "ref": "সূরা আয-যুমার ৩৯:৫৩"}, {"id": 79, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আল্লাহ কাদের ভালোবাসেন?", "ar": "وَيُحِبُّ الْمُتَطَهِّرِينَ", "bn": "আর তিনি পবিত্রতা অবলম্বনকারীদের ভালোবাসেন।", "ref": "সূরা আল-বাকারা ২:২২২"}, {"id": 82, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "জ্ঞান বৃদ্ধির জন্য কোন দোয়া শেখানো হয়েছে?", "ar": "وَقُل رَّبِّ زِدْنِي عِلْمًا", "bn": "আর বলো, হে আমার প্রভু, আমার জ্ঞান বৃদ্ধি করে দাও।", "ref": "সূরা ত্বা-হা ২০:১১৪"}, {"id": 92, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নামাজ মানুষকে কী থেকে বিরত রাখে?", "ar": "إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ", "bn": "নিশ্চয় নামাজ অশ্লীলতা ও মন্দ কাজ থেকে বিরত রাখে।", "ref": "সূরা আল-আনকাবুত ২৯:৪৫"}, {"id": 97, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নামাজে অমনোযোগী ও দেখানোর উদ্দেশ্যে নামাজ পড়া কেমন নিন্দনীয়?", "ar": "الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ", "bn": "যারা নিজেদের নামাজ সম্পর্কে উদাসীন থাকে।", "ref": "সূরা আল-মাউন ১০৭:৫"}, {"id": 98, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "নামাজ প্রতিষ্ঠা ও জাকাত আদায়ের পাশাপাশি আর কী করতে বলা হয়েছে?", "ar": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ", "bn": "নামাজ প্রতিষ্ঠা করো, জাকাত দাও এবং রুকুকারীদের সাথে রুকু করো।", "ref": "সূরা আল-বাকারা ২:৪৩"}, {"id": 101, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "মসজিদে যাওয়ার সময় কেমন পোশাক পরিধান করা উচিত?", "ar": "يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ", "bn": "হে আদম সন্তানগণ, প্রতিটি উপাসনাস্থলে যাওয়ার সময় তোমাদের শালীন পোশাক পরিধান করো।", "ref": "সূরা আল-আ'রাফ ৭:৩১"}, {"id": 102, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "মানুষের জন্য সবচেয়ে উত্তম পোশাক কোনটি?", "ar": "وَلِبَاسُ التَّقْوَىٰ ذَٰلِكَ خَيْرٌ", "bn": "আর তাকওয়ার পোশাকই সর্বোত্তম।", "ref": "সূরা আল-আ'রাফ ৭:২৬"}, {"id": 114, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আগামীকালের জন্য আজ কী ভাবা উচিত?", "ar": "وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ", "bn": "প্রত্যেকের উচিত ভেবে দেখা, আগামীকালের জন্য সে কী পাঠিয়েছে।", "ref": "সূরা আল-হাশর ৫৯:১৮"}, {"id": 119, "catId": 6, "catName": "৬. ইবাদত, দোয়া, তওবা ও আধ্যাত্মিকতা", "q": "আল্লাহকে ভুলে যাওয়ার পরিণতি কী হতে পারে?", "ar": "وَلَا تَكُونُوا كَالَّذِينَ نَسُوا اللَّهَ فَأَنسَاهُمْ أَنفُسَهُمْ", "bn": "তাদের মতো হোয়ো না, যারা আল্লাহকে ভুলে গেছে, ফলে আল্লাহ তাদের নিজেদের থেকেই ভুলিয়ে দিয়েছেন।", "ref": "সূরা আল-হাশর ৫৯:১৯"}, {"id": 3, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "চোখের দৃষ্টি কীভাবে সংযত রাখতে হয়?", "ar": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ", "bn": "মুমিন পুরুষদের বলো, তারা যেন তাদের দৃষ্টি সংযত রাখে।", "ref": "সূরা আন-নূর ২৪:৩০"}, {"id": 38, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "আমানতদারির সাথে সম্পর্কিত বিশ্বাসীদের আরেকটি গুণ কী?", "ar": "وَالَّذِينَ هُمْ لِفُرُوجِهِمْ حَافِظُونَ", "bn": "আর যারা নিজেদের লজ্জাস্থান হেফাজত করে চলে।", "ref": "সূরা আল-মু'মিনুন ২৩:৫"}, {"id": 46, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "মুমিন নারীদের দৃষ্টি সংযত রাখার নির্দেশ কী?", "ar": "وَقُل لِّلْمُؤْمِنَاتِ يَغْضُضْنَ مِنْ أَبْصَارِهِنَّ", "bn": "মুমিন নারীদের বলো, তারা যেন নিজেদের দৃষ্টি সংযত রাখে।", "ref": "সূরা আন-নূর ২৪:৩১"}, {"id": 76, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "নারীদের পর্দা ও শালীন পোশাকের নির্দেশ কী?", "ar": "يُدْنِينَ عَلَيْهِنَّ مِن جَلَابِيبِهِنَّ", "bn": "তারা যেন নিজেদের উপর তাদের চাদর টেনে নেয়।", "ref": "সূরা আল-আহযাব ৩৩:৫৯"}, {"id": 84, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "ব্যভিচারের কাছেও কেন যাওয়া নিষেধ?", "ar": "وَلَا تَقْرَبُوا الزِّنَا إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا", "bn": "আর ব্যভিচারের কাছেও যেয়ো না, নিশ্চয় তা অশ্লীল কাজ এবং নিকৃষ্ট পথ।", "ref": "সূরা আল-ইসরা ১৭:৩২"}, {"id": 85, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "মানুষের প্রাণ হত্যা করা কেন নিষিদ্ধ করা হয়েছে?", "ar": "وَلَا تَقْتُلُوا النَّفْسَ الَّتِي حَرَّمَ اللَّهُ إِلَّا بِالْحَقِّ", "bn": "আল্লাহ যে প্রাণ হত্যা নিষিদ্ধ করেছেন, তা ন্যায়সঙ্গত কারণ ছাড়া হত্যা করো না।", "ref": "সূরা আল-ইসরা ১৭:৩৩"}, {"id": 86, "catId": 7, "catName": "৭. পর্দা, শালীনতা ও গুরুতর পাপ থেকে বিরত থাকা", "q": "নিজেকে ধ্বংসের মুখে ঠেলে দেওয়া কেন নিষেধ?", "ar": "وَأَنفِقُوا فِي سَبِيلِ اللَّهِ وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى التَّهْلُكَةِ وَأَحْسِنُوا", "bn": "আল্লাহর পথে ব্যয় করো এবং নিজেদের হাতে নিজেদের ধ্বংসের দিকে ঠেলে দিয়ো না; আর সৎকাজ করো।", "ref": "সূরা আল-বাকারা ২:১৯৫"}, {"id": 17, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "কষ্টের সময় কীসের সাহায্য নিতে হবে?", "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ", "bn": "হে মুমিনগণ, তোমরা ধৈর্য ও নামাজের মাধ্যমে সাহায্য প্রার্থনা করো।", "ref": "সূরা আল-বাকারা ২:১৫৩"}, {"id": 18, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "কঠিন সময়ে মন খারাপ হলে কোন সুসংবাদ মনে রাখা উচিত?", "ar": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", "bn": "নিশ্চয় কষ্টের সাথে স্বস্তি রয়েছে।", "ref": "সূরা আশ-শারহ ৯৪:৫"}, {"id": 67, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "বিপদ-আপদে ও কষ্টের সময় প্রকৃত সৎকর্মশীলদের বৈশিষ্ট্য কী?", "ar": "وَالصَّابِرِينَ فِي الْبَأْسَاءِ وَالضَّرَّاءِ وَحِينَ الْبَأْسِ", "bn": "আর যারা অভাবে, রোগ-শোকে ও সংকটকালে ধৈর্য ধরে।", "ref": "সূরা আল-বাকারা ২:১৭৭"}, {"id": 68, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "বিপদে পড়লে একজন মুমিনের মুখে কী উচ্চারিত হওয়া উচিত?", "ar": "إِذَا أَصَابَتْهُم مُّصِيبَةٌ قَالُوا إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ", "bn": "যখন তাদের উপর কোনো বিপদ আসে, তারা বলে—আমরা আল্লাহরই, আর আমরা তাঁরই দিকে প্রত্যাবর্তনকারী।", "ref": "সূরা আল-বাকারা ২:১৫৬"}, {"id": 69, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "মানবজাতিকে আল্লাহ কেমন মর্যাদা দিয়েছেন?", "ar": "وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ", "bn": "আর নিশ্চয় আমি আদম সন্তানদের মর্যাদা দান করেছি।", "ref": "সূরা আল-ইসরা ১৭:৭০"}, {"id": 70, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "আল্লাহর কাছে মানুষের প্রকৃত মর্যাদার মাপকাঠি কী?", "ar": "إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ", "bn": "নিশ্চয় আল্লাহর কাছে তোমাদের মধ্যে সবচেয়ে সম্মানিত সে, যে সবচেয়ে বেশি তাকওয়াবান।", "ref": "সূরা আল-হুজুরাত ৪৯:১৩"}, {"id": 71, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "আল্লাহ মানুষকে কতটুকু দায়িত্ব দেন?", "ar": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", "bn": "আল্লাহ কাউকে তার সাধ্যের অতিরিক্ত দায়িত্ব দেন না।", "ref": "সূরা আল-বাকারা ২:২৮৬"}, {"id": 105, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "সৎকাজের আদেশ ও মন্দ কাজের নিষেধের পাশাপাশি আর কী করতে বলা হয়েছে?", "ar": "وَأْمُرْ بِالْمَعْرُوفِ وَانْهَ عَنِ الْمُنكَرِ وَاصْبِرْ عَلَىٰ مَا أَصَابَكَ", "bn": "সৎকাজের নির্দেশ দাও, মন্দ কাজ থেকে নিষেধ করো, এবং তোমার উপর যা আসে তাতে ধৈর্য ধরো।", "ref": "সূরা লুকমান ৩১:১৭"}, {"id": 109, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "হারানো জিনিসের জন্য অতিরিক্ত দুঃখ বা পাওয়া জিনিসের জন্য অতিরিক্ত উল্লাস করা কেন অনুচিত?", "ar": "لِّكَيْلَا تَأْسَوْا عَلَىٰ مَا فَاتَكُمْ وَلَا تَفْرَحُوا بِمَا آتَاكُمْ", "bn": "যাতে তোমরা যা হারিয়েছ তার জন্য দুঃখ না করো এবং যা পেয়েছ তার জন্য গর্বিত না হও।", "ref": "সূরা আল-হাদীদ ৫৭:২৩"}, {"id": 110, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "সৎকাজে একে অপরের সাথে প্রতিযোগিতা করার নির্দেশ কী?", "ar": "فَاسْتَبِقُوا الْخَيْرَاتِ", "bn": "তোমরা সৎকাজে একে অপরের চেয়ে এগিয়ে যাওয়ার চেষ্টা করো।", "ref": "সূরা আল-বাকারা ২:১৪৮"}, {"id": 112, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "অন্যকে সৎকাজের উপদেশ দিয়ে নিজে ভুলে যাওয়া কেমন আচরণ?", "ar": "أَتَأْمُرُونَ النَّاسَ بِالْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ", "bn": "তোমরা কি মানুষকে সৎকাজের নির্দেশ দাও, অথচ নিজেদের ভুলে যাও?", "ref": "সূরা আল-বাকারা ২:৪৪"}, {"id": 115, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "মানুষের স্বভাবে তাড়াহুড়ার প্রবণতা কেমন?", "ar": "وَيَدْعُ الْإِنسَانُ بِالشَّرِّ دُعَاءَهُ بِالْخَيْرِ وَكَانَ الْإِنسَانُ عَجُولًا", "bn": "মানুষ যেমন কল্যাণ চায়, তেমনি অস্থির হয়ে অমঙ্গলও কামনা করে ফেলে; মানুষ বড়ই তাড়াহুড়াপ্রবণ।", "ref": "সূরা আল-ইসরা ১৭:১১"}, {"id": 116, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "ভালো-মন্দ উভয় অবস্থা দিয়ে মানুষকে কেন পরীক্ষা করা হয়?", "ar": "وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ فِتْنَةً", "bn": "আর আমরা তোমাদের মন্দ ও ভালো উভয় অবস্থা দিয়ে পরীক্ষা করি।", "ref": "সূরা আল-আম্বিয়া ২১:৩৫"}, {"id": 118, "catId": 8, "catName": "৮. ধৈর্য, পরীক্ষা, মানব মর্যাদা ও আত্মশুদ্ধি", "q": "ভালো কাজ করলে তার উপকার আসলে কার হয়?", "ar": "إِنْ أَحْسَنتُمْ أَحْسَنتُمْ لِأَنفُسَكُمْ", "bn": "তোমরা যদি ভালো করো, তবে নিজেদেরই ভালো করবে।", "ref": "সূরা আল-ইসরা ১৭:৭"}];
 
     const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
     function toBn(n) { return String(n).replace(/\d/g, d => BN_DIGITS[Number(d)]); }
@@ -681,7 +747,6 @@
     document.getElementById('btn-reset-all').addEventListener('click', resetFilters);
     document.getElementById('btn-empty-reset').addEventListener('click', resetFilters);
 
-    // PWA Install Prompt & Service Worker Registration
     let deferredPrompt = null;
     const installBtn = document.getElementById('btn-install-pwa');
     window.addEventListener('beforeinstallprompt', (e) => {
